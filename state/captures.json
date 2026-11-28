@@ -2262,7 +2262,8 @@
       "source_seconds": 32,
       "start": 0,
       "asset": "firetrainingandconsultants_DZC0Aq6CKwt.mp4",
-      "posted": false
+      "posted": true,
+      "story_only": true
     }
   },
   "last_day": "2026-11-27",
@@ -2271,8 +2272,8 @@
     "garden_state_size_up": "2026-11-13"
   },
   "story": {
-    "date": "2026-11-27",
-    "count": 4,
-    "last_page": "bcfd_truck_5_"
+    "date": "2026-11-28",
+    "count": 1,
+    "last_page": "firetrainingandconsultants"
   }
 }
