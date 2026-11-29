@@ -23,13 +23,10 @@
     "18121585289047647",
     "18173539330464662",
     "18427432684158176",
-    "18114369509232361"
+    "18114369509232361",
+    "18102778562548257"
   ],
   "order": [
-    "westmetrofire",
-    "garden_state_size_up",
-    "bcfd.house.of.pain",
-    "engine4ladder_bfd",
     "firetrainingandconsultants",
     "eckert_335",
     "gafirephotography",
@@ -45,7 +42,7 @@
     "dhynd52": "2026-11-26T21:31:41.324217+00:00",
     "firetrainingandconsultants": "2026-11-26T17:30:20.406403+00:00",
     "bcfd_truck_5_": "2026-11-25T12:29:48.579439+00:00",
-    "engine4ladder_bfd": "2026-11-24T21:32:33.352175+00:00",
+    "engine4ladder_bfd": "2026-11-29T23:30:03.763291+00:00",
     "bigjaycl": "2026-11-24T05:19:55.648278+00:00",
     "downdirtyfiretraining": "2026-11-08T17:51:20.938900+00:00",
     "eckert_335": "2026-11-25T21:31:46.102951+00:00",
@@ -54,7 +51,7 @@
   },
   "today": {
     "date": "2026-11-29",
-    "count": 1
+    "count": 2
   },
   "story_last": {
     "eckert_335": "2026-11-22T23:47:43.070334+00:00",
