@@ -1499,7 +1499,7 @@
       "source_seconds": 16,
       "start": 0,
       "asset": "garden_state_size_up_DU8TBKmoBtG.mp4",
-      "posted": false
+      "posted": true
     },
     "tall28guy_DfLm4v5AuTR": {
       "user": "tall28guy",
@@ -2388,7 +2388,7 @@
       "posted": false
     }
   },
-  "last_day": "2026-11-27",
+  "last_day": "2026-11-29",
   "today_count": 1,
   "hold_until": {
     "garden_state_size_up": "2026-11-13"
