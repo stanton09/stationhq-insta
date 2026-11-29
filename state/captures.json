@@ -759,7 +759,8 @@
       "source_seconds": 31,
       "start": 0,
       "asset": "garden_state_size_up_De6vPUxsuAR.mp4",
-      "posted": false
+      "posted": true,
+      "story_only": true
     },
     "garden_state_size_up_De5b9y3OzIl": {
       "user": "garden_state_size_up",
@@ -2392,8 +2393,8 @@
     "garden_state_size_up": "2026-11-13"
   },
   "story": {
-    "date": "2026-11-28",
+    "date": "2026-11-29",
     "count": 1,
-    "last_page": "firetrainingandconsultants"
+    "last_page": "garden_state_size_up"
   }
 }
