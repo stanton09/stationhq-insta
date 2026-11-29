@@ -857,7 +857,8 @@
       "source_seconds": 68,
       "start": 0,
       "asset": "dhynd52_C5uVfOtLfcR.mp4",
-      "posted": false
+      "posted": true,
+      "story_only": true
     },
     "dhynd52_C5bXoVgLQGi": {
       "user": "dhynd52",
@@ -2394,7 +2395,7 @@
   },
   "story": {
     "date": "2026-11-29",
-    "count": 1,
-    "last_page": "garden_state_size_up"
+    "count": 2,
+    "last_page": "dhynd52"
   }
 }
