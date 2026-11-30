@@ -1,25 +1,8 @@
 {
  "_how": "Weekly NY Fire Jobs carousel (scripts/jobs.py, REGION=ny). Only list openings confirmed open on an official department/town/civil-service page. 'verified' = date last confirmed. Openings not re-verified within 8 days or past deadline are dropped automatically. deadline: 'rolling' or YYYY-MM-DD. type: 'per diem' or 'career'.",
- "updated": "2026-11-23",
+ "updated": "2026-11-30",
  "exam": null,
  "jobs": [
-  {
-   "id": "yonkers-ff-exam-2027",
-   "dept": "Yonkers Fire Department",
-   "town": "Yonkers",
-   "county": "Westchester",
-   "type": "career",
-   "title": "Firefighter (Civil Service Exam)",
-   "pay": "From $58,714/yr",
-   "needs": [
-    "Yonkers resident 1 yr before exam",
-    "Exam Jan 9, 2027 ($50 fee)"
-   ],
-   "deadline": "2026-11-25",
-   "apply": "In person: Riverfront Library, 1 Larkin Ctr, Rm 101 ($50 fee)",
-   "source": "https://www.yonkersny.gov/1138/Firefighter-Recruitment",
-   "verified": "2026-11-23"
-  },
   {
    "id": "albany-ff-lateral",
    "dept": "Albany Fire & Emergency Services",
@@ -32,61 +15,44 @@
     "Current permanent NYS career FF",
     "NYS EMT or Paramedic"
    ],
-   "deadline": "rolling",
+   "deadline": "2026-12-31",
    "apply": "jobs.albanyny.gov (online application)",
    "source": "https://jobs.albanyny.gov/default/show_accountment/14029",
-   "verified": "2026-11-23"
+   "verified": "2026-11-30"
   },
   {
-   "id": "kingston-ffmedic-60070410",
-   "dept": "Kingston Fire Department",
-   "town": "Kingston",
-   "county": "Ulster",
+   "id": "herkimer-co-ff-60058060",
+   "dept": "Herkimer, Ilion & Little Falls FDs",
+   "town": "Herkimer / Ilion / Little Falls",
+   "county": "Herkimer",
    "type": "career",
-   "title": "Firefighter Paramedic (Exam #60070410)",
-   "pay": "$53,988 start",
+   "title": "Firefighter (Exam #60058060)",
+   "pay": "See posting",
    "needs": [
-    "NYS Paramedic cert at appt",
-    "Exam Jan 9, 2027 ($20 fee)"
+    "18+, HS diploma or equivalent",
+    "EMT cert within 1 yr of appt"
    ],
-   "deadline": "2026-12-10",
-   "apply": "Kingston Civil Service, City Hall, 420 Broadway",
-   "source": "https://kingston-ny.gov/filestorage/8399/8469/8539/Firefighter_Paramedic_60070410_.pdf",
-   "verified": "2026-11-23"
+   "deadline": "2026-12-04",
+   "apply": "Herkimer Co. Personnel app + $25 fee; exam Jan 9",
+   "source": "https://herkimercountyny.gov/download/document.php?docid=4489",
+   "verified": "2026-11-30"
   },
   {
-   "id": "dmna-gabreski-aff1-26-108b",
-   "dept": "NYS DMNA – Gabreski ANG Base",
-   "town": "Westhampton Beach",
-   "county": "Suffolk",
+   "id": "stlawrence-co-firedriver-60073860",
+   "dept": "Ogdensburg FD (St. Lawrence Co. exam)",
+   "town": "Ogdensburg",
+   "county": "St. Lawrence",
    "type": "career",
-   "title": "Airport Firefighter 1 (26-108B)",
-   "pay": "$52,694 start (Grade 12)",
+   "title": "Fire Driver-Firefighter (Exam #60073-860)",
+   "pay": "See posting",
    "needs": [
-    "NYS state position",
-    "See posting for quals"
+    "HS diploma or equivalent",
+    "Valid NYS driver's license"
    ],
-   "deadline": "2026-11-27",
-   "apply": "dmna.ny.gov/jobs: state listing 26-108B",
-   "source": "https://dmna.ny.gov/jobs/jobs.php?id=state",
-   "verified": "2026-11-23"
-  },
-  {
-   "id": "dmna-gabreski-aff1-trainee-26-109b",
-   "dept": "NYS DMNA – Gabreski ANG Base",
-   "town": "Westhampton Beach",
-   "county": "Suffolk",
-   "type": "career",
-   "title": "Airport Firefighter 1 Trainee (26-109B)",
-   "pay": "$47,110 start (Grade 10)",
-   "needs": [
-    "Trainee-level entry",
-    "See posting for quals"
-   ],
-   "deadline": "2026-11-27",
-   "apply": "dmna.ny.gov/jobs: state listing 26-109B",
-   "source": "https://dmna.ny.gov/jobs/jobs.php?id=state",
-   "verified": "2026-11-23"
+   "deadline": "2026-12-09",
+   "apply": "Mail app + $17.50 fee to 48 Court St, Canton",
+   "source": "https://stlaw-portal.mycivilservice.com/main/show_announcement/2265",
+   "verified": "2026-11-30"
   }
  ]
 }
