@@ -198,7 +198,8 @@
       "source_seconds": 127,
       "start": 42,
       "asset": "bcfd_truck_5__DPu0PH0kVsx.mp4",
-      "posted": false
+      "posted": true,
+      "story_only": true
     },
     "bcfd_truck_5__DOJZzM4ETYZ": {
       "user": "bcfd_truck_5_",
@@ -2395,8 +2396,8 @@
     "garden_state_size_up": "2026-11-13"
   },
   "story": {
-    "date": "2026-11-29",
-    "count": 3,
-    "last_page": "tall28guy"
+    "date": "2026-11-30",
+    "count": 1,
+    "last_page": "bcfd_truck_5_"
   }
 }
