@@ -2013,7 +2013,7 @@
       "source_seconds": 5,
       "start": 0,
       "asset": "eckert_335_Db5fr8QRTDO.mp4",
-      "posted": false
+      "posted": true
     },
     "eckert_335_DZe9fF8xUxE": {
       "user": "eckert_335",
@@ -2391,7 +2391,7 @@
     }
   },
   "last_day": "2026-11-30",
-  "today_count": 1,
+  "today_count": 2,
   "hold_until": {
     "garden_state_size_up": "2026-11-13"
   },
