@@ -590,7 +590,7 @@
       "source_seconds": 71,
       "start": 1,
       "asset": "tall28guy_DfKcvigR2jH.mp4",
-      "posted": false
+      "posted": true
     },
     "tall28guy_DfKb_NuxcOp": {
       "user": "tall28guy",
@@ -2390,7 +2390,7 @@
       "posted": true
     }
   },
-  "last_day": "2026-11-29",
+  "last_day": "2026-11-30",
   "today_count": 1,
   "hold_until": {
     "garden_state_size_up": "2026-11-13"
