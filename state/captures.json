@@ -1802,7 +1802,8 @@
       "source_seconds": 31,
       "start": 0,
       "asset": "tall28guy_DfkEaQNS0wm.mp4",
-      "posted": false
+      "posted": true,
+      "story_only": true
     },
     "tall28guy_Dfsr0L1SRtR": {
       "user": "tall28guy",
@@ -2395,7 +2396,7 @@
   },
   "story": {
     "date": "2026-11-29",
-    "count": 2,
-    "last_page": "dhynd52"
+    "count": 3,
+    "last_page": "tall28guy"
   }
 }
