@@ -283,7 +283,8 @@ def build(state):
 
 def caption(jobs, exam):
     lines = [f"{RG['abbr']} FIRE JOBS: week of {nice_date(today().isoformat())} \U0001F692",
-             f"Paid & per diem firefighter openings in {RG['name']}. Swipe for details. ➡️", ""]
+             f"Paid & per diem firefighter openings in {RG['name']}. Swipe for details. ➡️",
+             "\U0001F4E4 Send this to someone who's trying to get hired.", ""]
     for j in jobs:
         where = f" ({j['county']} Co.)" if j.get("county") else ""
         lines.append(f"\U0001F4CD {j['dept']}{where}: {j['title']}, {deadline_text(j).lower()}")
