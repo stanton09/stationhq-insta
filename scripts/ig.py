@@ -203,14 +203,14 @@ def publish(kind, url, caption, optional=False, collaborators=None, music=False,
     return reply
 
 
-def publish_carousel(urls, caption, first_comment=None, source=None):
+def publish_carousel(urls, caption, first_comment=None, source=None, collaborators=None):
     """Image carousel (direct API only; Make's scenario only does single posts). Cover slide also goes to the Story."""
     import graph
     if not graph.available():
         raise RuntimeError("Carousels need the direct API (state/ig_token.enc + META_APP_SECRET)")
-    mid = graph.publish_carousel(urls, caption)
+    mid = graph.publish_carousel(urls, caption, collaborators=collaborators)
     _remember(source)
-    print(f"Instagram replied: POSTED {mid} (carousel, {len(urls)} slides)")
+    print(f"Instagram replied: POSTED {mid} (carousel, {len(urls)} slides)" + (f" (collab invite: {', '.join(collaborators)})" if collaborators else ""))
     if first_comment:
         try:
             graph.call("POST", f"{mid}/comments", message=first_comment)

@@ -88,11 +88,12 @@ def publish(kind, url, caption, collaborators=None, audio=None, share_to_feed=Tr
     return media
 
 
-def publish_carousel(urls, caption):
-    """Carousel of 2-10 images (public JPEG URLs)."""
+def publish_carousel(urls, caption, collaborators=None):
+    """Carousel of 2-10 images (public JPEG URLs). collaborators: up to 3 usernames (collab invite)."""
     kids = [call("POST", f"{ig_id()}/media", image_url=u, is_carousel_item="true")["id"] for u in urls[:10]]
+    extra = {"collaborators": json.dumps(list(collaborators)[:3])} if collaborators else {}
     container = call("POST", f"{ig_id()}/media", media_type="CAROUSEL", children=",".join(kids),
-                     caption=caption)["id"]
+                     caption=caption, **extra)["id"]
     for _ in range(30):
         st = call("GET", container, fields="status_code,status").get("status_code")
         if st == "FINISHED":

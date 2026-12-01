@@ -29,7 +29,7 @@ on:
       job:
         description: "What to run"
         type: choice
-        options: [own, repost, picks, scout, nist, dvids, capture, metasetup, graphtest, safetybuild, safety, safetypick, evening, jobs, report, comments, reply, story, refill, hype, restory, fetch, morning, afternoon]
+        options: [own, repost, picks, scout, nist, dvids, capture, metasetup, graphtest, safetybuild, safety, safetypick, evening, jobs, report, comments, reply, story, refill, hype, restory, fetch, morning, afternoon, carousel]
         default: own
       dry_run:
         description: "Dry run (don't actually post)"
@@ -173,6 +173,12 @@ jobs:
         env:
           REGION: ${{ steps.pick.outputs.region || (github.event_name == 'workflow_dispatch' && inputs.payload) || 'nj' }}
         run: pip install -q Pillow && cd scripts && python jobs.py post
+
+      - name: Post a ready-made carousel (content/carousels/<payload>)
+        if: steps.pick.outputs.job == 'carousel'
+        env:
+          PAYLOAD: ${{ inputs.payload }}
+        run: pip install -q Pillow && cd scripts && python carousel.py "$PAYLOAD"
 
       - name: Build fire-safety posts
         if: steps.pick.outputs.job == 'safetybuild'
