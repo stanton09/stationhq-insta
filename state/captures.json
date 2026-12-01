@@ -1743,7 +1743,8 @@
       "source_seconds": 32,
       "start": 0,
       "asset": "firetrainingandconsultants_DYuCMsDii2D.mp4",
-      "posted": false
+      "posted": true,
+      "story_only": true
     },
     "firetrainingandconsultants_DcifU-Qiaar": {
       "user": "firetrainingandconsultants",
@@ -2397,7 +2398,7 @@
   },
   "story": {
     "date": "2026-11-30",
-    "count": 1,
-    "last_page": "bcfd_truck_5_"
+    "count": 2,
+    "last_page": "firetrainingandconsultants"
   }
 }
