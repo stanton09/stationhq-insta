@@ -19,8 +19,27 @@ files = []
 for i, s in enumerate(slides, 1):
     t = work / f"{name}_{i:02d}.jpg"; shutil.copy(s, t); files.append(t)
 urls = media_host.host_files(files, work)
+import time, urllib.request
+for u in urls:  # raw.githubusercontent can 404 for a bit right after the push
+    for _ in range(24):
+        try:
+            with urllib.request.urlopen(urllib.request.Request(u, method="HEAD"), timeout=20) as r:
+                if r.status == 200 and r.headers.get("Content-Type", "").startswith("image/"):
+                    break
+        except Exception:
+            pass
+        time.sleep(5)
+time.sleep(10)
 if os.environ.get("DRY_RUN"):
     print("[dry run] would post carousel" + (f" with collab {collab}" if collab else "") + ":\n  " + "\n  ".join(urls) + "\n\n" + cap)
     sys.exit(0)
-reply = ig.publish_carousel(urls, cap, source=f"carousel:{name}", collaborators=collab)
+for attempt in range(3):
+    try:
+        reply = ig.publish_carousel(urls, cap, source=f"carousel:{name}", collaborators=collab)
+        break
+    except RuntimeError as e:
+        if "2207052" not in str(e) or attempt == 2:
+            raise
+        print(f"Instagram couldn't fetch the images yet, retrying in 30s ({e})")
+        time.sleep(30)
 done.write_text(reply + "\n")
