@@ -2196,7 +2196,8 @@
       "source_seconds": 33,
       "start": 0,
       "asset": "garden_state_size_up_DejxqtguNSO.mp4",
-      "posted": false
+      "posted": true,
+      "story_only": true
     },
     "garden_state_size_up_Dc66uO4pCr4": {
       "user": "garden_state_size_up",
@@ -2399,7 +2400,7 @@
   },
   "story": {
     "date": "2026-12-02",
-    "count": 1,
-    "last_page": "tall28guy"
+    "count": 2,
+    "last_page": "garden_state_size_up"
   }
 }
