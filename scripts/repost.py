@@ -34,12 +34,20 @@ if not ACCOUNTS:
 
 _cfg = json.loads((ROOT / "accounts.json").read_text())
 TRUSTED = set(_cfg.get("trusted_all_videos", []))
+BLOCKED = {u.lower() for u in _cfg.get("blocked", [])}
+ACCOUNTS = [a for a in ACCOUNTS if a.lower() not in BLOCKED]
+MAX_PER_DAY = 1  # Jesse, Dec 2: slow reposts down so no page feels over-used
 COOLDOWN_DAYS = float(_cfg.get("cooldown_days", 7))
 LIBRARY_PER_DAY = 1  # one repost a day from the saved clip library, the other is a fresh post from an approved page
 state = json.loads(STATE_FILE.read_text()) if STATE_FILE.exists() else {}
 state.setdefault("shared", [])
 state.setdefault("order", [])
 state.setdefault("last", {})  # handle -> ISO time of last repost
+_day = (dt.datetime.now(dt.timezone.utc) - dt.timedelta(hours=5)).date().isoformat()
+if (state.get("today", {}).get("date") == _day and state["today"].get("count", 0) >= MAX_PER_DAY
+        and not os.environ.get("FORCE") and not os.environ.get("TEST_ACCOUNT")):
+    print(f"Already reposted {MAX_PER_DAY} page today; that's the daily limit.")
+    sys.exit(0)
 
 
 def on_cooldown(user, days=None):

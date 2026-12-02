@@ -6,7 +6,6 @@
     "keegs.1706",
     "gafirephotography",
     "westmetrofire",
-    "garden_state_size_up",
     "engine4ladder_bfd",
     "boroughclips",
     "downdirtyfiretraining",
@@ -35,12 +34,11 @@
     "tall28guy",
     "dhynd52",
     "keegs.1706",
-    "gafirephotography",
-    "garden_state_size_up"
+    "gafirephotography"
   ],
   "_note_trusted": "Approved fire-video sources whose videos all count as live fire (skip the caption check).",
-  "cooldown_days": 2,
-  "_note_cooldown": "Each approved page is reposted at most once per this many days (feed and Story combined). Was 7, which left most repost slots empty with only 13 approved pages.",
+  "cooldown_days": 14,
+  "_note_cooldown": "Each page is reposted at most once every 14 days (feed and Story combined). Jesse asked to slow down on Dec 2 after a page asked us to stop.",
   "approved_not_usable": {
     "bcfd_truck_5_": "Said yes, but Instagram returns 0 posts (personal/private account). Ask them to switch to a Business account."
   },
@@ -59,5 +57,9 @@
       "Fire training & consulting",
       "DM @firetrainingandconsultants"
     ]
-  }
+  },
+  "blocked": [
+    "garden_state_size_up"
+  ],
+  "_note_blocked": "Pages that asked us to stop. Never repost, capture or story anything from them."
 }
