@@ -1978,7 +1978,7 @@
       "source_seconds": 15,
       "start": 0,
       "asset": "firetrainingandconsultants_Dfpedyji8sh.mp4",
-      "posted": false
+      "posted": true
     },
     "firetrainingandconsultants_DerBldBCYkK": {
       "user": "firetrainingandconsultants",
@@ -2393,8 +2393,8 @@
       "posted": true
     }
   },
-  "last_day": "2026-12-01",
-  "today_count": 2,
+  "last_day": "2026-12-02",
+  "today_count": 1,
   "hold_until": {
     "garden_state_size_up": "2026-11-13"
   },
