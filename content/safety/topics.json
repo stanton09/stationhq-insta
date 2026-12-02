@@ -106,7 +106,7 @@
    "kitchen fire demonstration firefighters"
   ],
   "head": "Grease fire? Lid on. Burner off.",
-  "cap": "Never put water on a grease fire.\n\nSlide a lid over the pan, turn off the burner, and leave it covered until it cools. If it's spreading, get out and call 911."
+  "cap": "Never put water on a grease fire.\n\nSlide a lid over the pan, turn off the burner, and leave it covered until it cools. If it's spreading, get out and call the fire department."
  },
  {
   "day": "2026-11-22",
@@ -222,6 +222,13 @@
   "photo_id": "image:519766"
  },
  {
+  "day": "2026-12-06",
+  "slug": "outage",
+  "head": "",
+  "cap": "Winter storm knocks the power out? 🔦\n\nUse flashlights, not candles, and stock up on extra batteries. Make sure your smoke alarm has a backup battery. And never fuel a generator while it's running. Spilling gas on a hot engine can start a fire (U.S. Fire Administration).\n\nOn average, 20 home candle fires are reported every day (U.S. Fire Administration, NFPA data).",
+  "reel": true
+ },
+ {
   "day": "2026-12-07",
   "slug": "candles",
   "q": [
@@ -232,6 +239,20 @@
   "head": "Christmas is the #1 day for candle fires.",
   "cap": "In 3 of every 5 home candle fires, something that could burn was too close to the candle (NFPA).\n\nKeep candles 12 inches from anything that burns, and blow them out before you leave the room or go to sleep.",
   "photo_id": "image:5994303",
+  "reel": true
+ },
+ {
+  "day": "2026-12-08",
+  "slug": "kerosene",
+  "head": "",
+  "cap": "Running a kerosene heater this winter? 🔥\n\nUse only water-clear 1-K kerosene, never gasoline, and keep it in its own blue kerosene can. Turn the heater off, let it cool down, and refuel it outside. Keep it at least 3 feet from furniture and clothing. If it flares up, don't try to move it. Shut it off, and if that doesn't work, get out and call the fire department.\n\nEven small amounts of gasoline mixed with kerosene can greatly raise the risk of a fire or explosion (U.S. Consumer Product Safety Commission).",
+  "reel": true
+ },
+ {
+  "day": "2026-12-09",
+  "slug": "heattape",
+  "head": "",
+  "cap": "Heat tape keeping your pipes from freezing this winter? 🧊\n\nUnplug it and check the whole length for bare wires or cracked or charred insulation. Wrap it directly on the pipe, never over insulation, and don't overlap it unless the instructions say you can. Not comfortable checking the wiring? Have a licensed electrician do it.\n\nBare wires, or cracked or charred insulation? Replace the heat tape right away (U.S. Consumer Product Safety Commission).",
   "reel": true
  },
  {

@@ -822,6 +822,162 @@ document.getElementById('smk').animate([{transform:'translateY(0)'},{transform:'
 show('c2',11800,13300,250,250,'scale(.4)');
 ${endJs(16500, VNT_T)}`);
 
+// one opacity animation across the whole timeline: [[ms, opacity], ...]
+const fadeJs = (id, T, steps) => `document.getElementById('${id}').animate([${steps.map(([t, o]) => `{opacity:${o},offset:${Math.min(1, t / T).toFixed(4)}}`).join(',')}],{duration:${T},fill:'both'});`;
+
+// ---------------- Power outage: flashlights, not candles (USFA) ----------------
+const OUT_T = 19500;
+const outage = page(`
+<div class=hl id=h1>Storm knocked<br><em>the power out?</em></div>
+<div class=hl id=h2><em>Flashlights,</em><br>not candles</div>
+<div class=hl id=h3>Smoke alarm needs<br>a <em>backup battery</em></div>
+<div class=hl id=h4><em>Never</em> fuel a<br>running generator</div>
+<svg class=ill viewBox="0 0 1080 900">
+ <defs><radialGradient id=bulbg><stop offset="0" stop-color="#FFE9A8" stop-opacity=".55"/><stop offset="1" stop-color="#FFE9A8" stop-opacity="0"/></radialGradient></defs>
+ ${ROOM}
+ <rect x="80" y="80" width="260" height="240" rx="10" fill="#0E1826" stroke="#3E5677" stroke-width="10"/>
+ <g id=rain stroke="#5D7A9E" stroke-width="5" stroke-linecap="round">${[[110, 100], [160, 150], [210, 110], [260, 170], [300, 120], [130, 220], [190, 250], [250, 230], [300, 260]].map(([x, y]) => `<line x1="${x}" y1="${y}" x2="${x - 14}" y2="${y + 40}"/>`).join('')}</g>
+ <polygon id=bolt points="220,95 175,200 215,200 185,300 265,170 222,170 250,95" fill="#F2C230"/>
+ <line x1="540" y1="0" x2="540" y2="70" stroke="#4A505A" stroke-width="8"/>
+ <path d="M 480 120 L 500 70 H 580 L 600 120 Z" fill="#4A505A"/>
+ <circle id=bulbglow cx="540" cy="160" r="330" fill="url(#bulbg)"/>
+ <circle id=bulb cx="540" cy="130" r="26" fill="#FFE9A8"/>
+ <rect x="600" y="560" width="320" height="24" rx="6" fill="#6B4A2E"/><rect x="630" y="584" width="22" height="116" fill="#5A3E26"/><rect x="868" y="584" width="22" height="116" fill="#5A3E26"/>
+ <rect id=dark x="0" y="0" width="1080" height="900" fill="#000"/>
+ <g id=alarm><ellipse cx="860" cy="40" rx="92" ry="44" fill="#E9ECF0"/><ellipse cx="860" cy="50" rx="60" ry="22" fill="#C9CFD8"/><circle id=led cx="905" cy="40" r="9" fill="#E0312B"/></g>
+ <g id=batt><rect x="830" y="230" width="60" height="96" rx="8" fill="#2EA05A"/><rect x="845" y="214" width="12" height="18" rx="3" fill="#B8BDC6"/><rect x="865" y="214" width="12" height="18" rx="3" fill="#B8BDC6"/>
+  <text x="860" y="296" text-anchor="middle" font-family="BC" font-weight="800" font-size="52" fill="#fff">+</text></g>
+ <g id=candle><rect x="740" y="460" width="40" height="100" rx="6" fill="#F4F1EA"/><line x1="760" y1="460" x2="760" y2="446" stroke="#2B2B2B" stroke-width="4"/>
+  <path id=cflame d="M 760 446 c -18 -20 -10 -48 0 -66 c 10 18 18 46 0 66 z" fill="#FF9A3C"/></g>
+ <polygon id=beam points="420,505 1080,360 1080,700 420,565" fill="#FFE9A8" fill-opacity=".28"/>
+ <g id=flash><rect x="190" y="508" width="170" height="54" rx="16" fill="#3A3F48"/><rect x="350" y="490" width="70" height="90" rx="12" fill="#5B6270"/>
+  <rect x="412" y="500" width="12" height="70" rx="4" fill="#FFE9A8"/><rect x="250" y="520" width="30" height="30" rx="6" fill="#E0312B"/></g>
+ <g id=outside><rect x="0" y="0" width="1080" height="900" fill="#0F1A28"/><rect x="0" y="700" width="1080" height="200" fill="#DDE6EE"/>
+  <rect x="0" y="230" width="230" height="470" fill="#5A4636"/><rect x="60" y="330" width="110" height="120" rx="6" fill="#0E1826" stroke="#3E5677" stroke-width="8"/>
+  ${[[300, 80], [520, 140], [760, 60], [980, 160], [640, 260], [900, 330], [400, 300]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="7" fill="#DDE6EE"/>`).join('')}
+  <g id=gen><rect x="430" y="500" width="300" height="200" rx="14" fill="none" stroke="#F2C230" stroke-width="16"/>
+   <rect x="470" y="560" width="160" height="110" rx="10" fill="#4A505A"/><rect x="640" y="590" width="60" height="70" rx="8" fill="#2B2F36"/>
+   <rect x="455" y="500" width="250" height="56" rx="18" fill="#E0312B"/><rect x="560" y="482" width="44" height="22" rx="6" fill="#2B2F36"/></g>
+  ${fumes('gfume', [[760, 600, 24], [800, 570, 30], [850, 590, 22], [830, 530, 26]])}
+  <g id=gascan><rect x="700" y="230" width="130" height="150" rx="16" fill="#E0312B"/><rect x="720" y="210" width="70" height="26" rx="10" fill="#B32620"/>
+   <path d="M 700 250 l -50 -30" stroke="#F2C230" stroke-width="16" stroke-linecap="round"/>
+   <text x="765" y="330" text-anchor="middle" font-family="BC" font-weight="800" font-size="44" fill="#fff">GAS</text></g>
+ </g>
+ ${XM('x1', 760, 330, 80)}${CHK('c1', 300, 420)}${CHK('c2', 990, 150)}${XM('x2', 300, 160, 90)}
+</svg>
+<div class=fact id=fact><b>On average, 20 home candle fires are reported every day.</b><small>Source: U.S. Fire Administration (NFPA data)</small></div>
+${END}`, OUT_T, `
+show('h1',0,3000);show('h2',3000,6600);show('h3',6600,10000);show('h4',10000,13300);show('fact',13300,16500,300,300);
+document.getElementById('rain').animate([{transform:'translateY(-14px)'},{transform:'translateY(14px)'}],{duration:500,iterations:40,composite:'add'});
+${fadeJs('bolt', OUT_T, [[0, 0], [500, 0], [600, 1], [800, 0], [1000, 1], [1150, 0], [OUT_T, 0]])}
+${fadeJs('bulb', OUT_T, [[0, 1], [1050, 1], [1150, .15], [OUT_T, .15]])}
+${fadeJs('bulbglow', OUT_T, [[0, 1], [1050, 1], [1150, 0], [OUT_T, 0]])}
+${fadeJs('dark', OUT_T, [[0, 0], [1050, 0], [1250, .55], [OUT_T, .55]])}
+show('candle',3000,5400,300,400,null);
+document.getElementById('cflame').style.transformOrigin='center bottom';
+document.getElementById('cflame').animate([{transform:'scale(1,1)'},{transform:'scale(1.06,1.12)'},{transform:'scale(.95,.94)'},{transform:'scale(1,1)'}],{duration:600,iterations:40});
+show('x1',3800,5400,250,250,'scale(.4)');
+show('flash',5200,10000,300,300,null);show('beam',5400,10000,300,300,null);show('c1',5800,6600,250,250,'scale(.4)');
+show('alarm',6600,10000,300,300,null);
+${fadeJs('led', OUT_T, [[0, 1], [8400, 1], [8500, 0], [8700, 1], [8800, 0], [9000, 1], [OUT_T, 1]])}
+${moveJs('batt', OUT_T, [[0, 'none'], [7400, 'none'], [8200, 'translateY(-190px) scale(.5)'], [OUT_T, 'translateY(-190px) scale(.5)']])}
+show('batt',6900,8300,300,200,null);show('c2',8500,10000,250,250,'scale(.4)');
+show('outside',10000,16500,400,300,null);
+document.getElementById('gen').animate([{transform:'translate(0,0)'},{transform:'translate(3px,-2px)'},{transform:'translate(-3px,1px)'},{transform:'translate(0,0)'}],{duration:160,iterations:120,composite:'add'});
+document.getElementById('gfume').animate([{transform:'translate(0,0)'},{transform:'translate(30px,-24px)'},{transform:'translate(0,0)'}],{duration:1200,iterations:16,composite:'add'});
+${moveJs('gascan', OUT_T, [[0, 'translate(300px,0)'], [10400, 'translate(300px,0)'], [11300, 'translate(-60px,120px) rotate(-25deg)'], [OUT_T, 'translate(-60px,120px) rotate(-25deg)']])}
+show('x2',11700,13300,250,250,'scale(.4)');
+${endJs(16500, OUT_T)}`);
+
+// ---------------- Kerosene heaters (CPSC) ----------------
+const KER_T = 19500;
+const kerosene = page(`
+<div class=hl id=h1>Kerosene heater<br><em>this winter?</em></div>
+<div class=hl id=h2><em>1-K kerosene</em><br>only. Never gas</div>
+<div class=hl id=h3>Refuel <em>outside,</em><br>once it's cool</div>
+<div class=hl id=h4><em>3 feet</em> from<br>furniture</div>
+<svg class=ill viewBox="0 0 1080 900">
+ <defs><radialGradient id=kglowg><stop offset="0" stop-color="#FF7A2F" stop-opacity=".7"/><stop offset="1" stop-color="#FF7A2F" stop-opacity="0"/></radialGradient></defs>
+ ${ROOM}
+ <rect x="650" y="0" width="430" height="700" fill="#14202B"/><rect x="650" y="700" width="430" height="200" fill="#E6EEF5"/>
+ <rect x="630" y="0" width="24" height="270" fill="#2C323C"/><rect x="600" y="250" width="80" height="22" fill="#2C323C"/>
+ <g id=flakes fill="#E6EEF5">${[[700, 60], [800, 160], [930, 50], [1030, 140], [720, 320], [880, 400], [1010, 460], [760, 520]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="7"/>`).join('')}</g>
+ <g id=couch><rect x="40" y="520" width="200" height="120" rx="30" fill="#5B7BA6"/><rect x="20" y="590" width="240" height="100" rx="30" fill="#6F8FBA"/>
+  <rect x="200" y="560" width="56" height="140" rx="26" fill="#5B7BA6"/></g>
+ <circle id=kgc cx="450" cy="540" r="250" fill="url(#kglowg)"/>
+ <g id=kw stroke="#FF7A2F" stroke-width="9" fill="none" stroke-linecap="round"><path d="M 415 390 c -16 -26 16 -40 0 -66"/><path d="M 455 380 c -16 -26 16 -40 0 -66"/><path d="M 495 390 c -16 -26 16 -40 0 -66"/></g>
+ <g id=kh><rect x="380" y="600" width="140" height="100" rx="14" fill="#8B929C"/><rect x="395" y="430" width="110" height="175" rx="12" fill="#2B2F36"/>
+  <rect id=kwin x="410" y="450" width="80" height="135" rx="10" fill="#FF7A2F"/>
+  <g stroke="#8B929C" stroke-width="5">${[425, 450, 475].map(x => `<line x1="${x}" y1="450" x2="${x}" y2="585"/>`).join('')}</g>
+  <rect x="385" y="410" width="130" height="26" rx="10" fill="#B8BDC6"/><path d="M 415 410 c 0 -40 70 -40 70 0" stroke="#B8BDC6" stroke-width="8" fill="none"/>
+  <circle cx="490" cy="650" r="16" fill="#E9ECF0"/></g>
+ <g id=bcan><rect x="130" y="150" width="120" height="150" rx="14" fill="#2F6FD6"/><rect x="150" y="130" width="60" height="24" rx="8" fill="#22549F"/>
+  <path d="M 240 160 l 36 -32" stroke="#22549F" stroke-width="14" stroke-linecap="round"/>
+  <text x="190" y="248" text-anchor="middle" font-family="BC" font-weight="800" font-size="46" fill="#fff">1-K</text></g>
+ <g id=rcan><rect x="760" y="150" width="120" height="150" rx="14" fill="#E0312B"/><rect x="780" y="130" width="60" height="24" rx="8" fill="#B32620"/>
+  <path d="M 870 160 l 36 -32" stroke="#F2C230" stroke-width="14" stroke-linecap="round"/>
+  <text x="820" y="248" text-anchor="middle" font-family="BC" font-weight="800" font-size="46" fill="#fff">GAS</text></g>
+ ${CHK('c1', 300, 150)}${XM('x1', 820, 225, 105)}${CHK('c2', 870, 300)}${RULER('ruler', 265, 375, 770, '3 FT')}${CHK('c3', 320, 420)}
+</svg>
+<div class=fact id=fact><b>Even small amounts of gasoline mixed with kerosene can greatly raise the risk of a fire or explosion.</b><small>Source: U.S. Consumer Product Safety Commission</small></div>
+${END}`, KER_T, `
+show('h1',0,3000);show('h2',3000,6600);show('h3',6600,10000);show('h4',10000,13300);show('fact',13300,16500,300,300);
+document.getElementById('flakes').animate([{transform:'translateY(-50px)'},{transform:'translateY(50px)'}],{duration:1500,iterations:14});
+document.getElementById('kgc').animate([{transform:'scale(.9)'},{transform:'scale(1.08)'},{transform:'scale(.9)'}],{duration:1200,iterations:16,composite:'add'});
+document.getElementById('kw').animate([{transform:'translateY(0)'},{transform:'translateY(-14px)'},{transform:'translateY(0)'}],{duration:900,iterations:22,composite:'add'});
+${fadeJs('kgc', KER_T, [[0, 1], [6800, 1], [7400, 0], [10800, 0], [11400, 1], [KER_T, 1]])}
+${fadeJs('kw', KER_T, [[0, 1], [6800, 1], [7400, 0], [10800, 0], [11400, 1], [KER_T, 1]])}
+${fadeJs('kwin', KER_T, [[0, 1], [6800, 1], [7400, .2], [10800, .2], [11400, 1], [KER_T, 1]])}
+${moveJs('kh', KER_T, [[0, 'none'], [7500, 'none'], [8300, 'translateX(450px)'], [10200, 'translateX(450px)'], [10900, 'none'], [KER_T, 'none']])}
+show('bcan',3000,10300,300,300,null);show('c1',3700,6600,250,250,'scale(.4)');
+${moveJs('bcan', KER_T, [[0, 'none'], [7900, 'none'], [8700, 'translate(530px,400px)'], [KER_T, 'translate(530px,400px)']])}
+show('rcan',3300,6600,300,300,null);show('x1',4400,6600,250,250,'scale(.4)');
+show('c2',9000,10000,250,250,'scale(.4)');
+show('ruler',11000,13300,300,300);show('c3',11600,13300,250,250,'scale(.4)');
+${endJs(16500, KER_T)}`);
+
+// ---------------- Pipe heat tape (CPSC) ----------------
+const HT_T = 19500;
+const tapeLines = (x1, x2, y, h, slant) => { let s = ''; for (let x = x1; x <= x2; x += 60) s += `<path d="M ${x} ${y} l ${slant} ${h}"/>`; return s; };
+const heattape = page(`
+<div class=hl id=h1>Heat tape on<br><em>your pipes?</em></div>
+<div class=hl id=h2>Unplug it. Check<br>it <em>end to end</em></div>
+<div class=hl id=h3><em>Damaged?</em><br>Replace it now</div>
+<div class=hl id=h4><em>Never</em> wrap it<br>over insulation</div>
+<svg class=ill viewBox="0 0 1080 900">
+ <rect x="0" y="0" width="1080" height="900" fill="#1A1E25"/><rect x="0" y="0" width="1080" height="110" fill="#4A3A2C"/>
+ ${[100, 300, 500, 700, 900].map(x => `<rect x="${x}" y="110" width="40" height="70" fill="#5A4636"/>`).join('')}
+ <rect x="0" y="700" width="1080" height="200" fill="#2A2420"/><rect x="0" y="696" width="1080" height="8" fill="#3A322B"/>
+ <rect x="0" y="110" width="60" height="590" fill="#3A3F48"/>
+ <g><rect x="62" y="500" width="100" height="150" rx="14" fill="#EDE6D6"/><rect x="92" y="530" width="40" height="44" rx="8" fill="#C9C0AE"/><rect x="92" y="588" width="40" height="44" rx="8" fill="#C9C0AE"/></g>
+ <rect x="960" y="110" width="80" height="330" fill="#9AA3AF"/>
+ <rect x="170" y="380" width="870" height="80" rx="12" fill="#B8BDC6"/><rect x="170" y="390" width="870" height="14" fill="#D9DCE2"/>
+ <g id=tape stroke="#FF7A2F" stroke-width="12" stroke-linecap="round" fill="none">${tapeLines(200, 920, 382, 76, 30)}</g>
+ <path id=cordin d="M 200 440 C 170 500, 150 520, 128 545" stroke="#2B2B2B" stroke-width="10" fill="none"/>
+ <path id=cordout d="M 200 440 C 190 560, 230 620, 210 680" stroke="#2B2B2B" stroke-width="10" fill="none"/>
+ <rect id=plugin x="100" y="536" width="34" height="34" rx="6" fill="#2B2B2B"/>
+ <rect id=plugout x="192" y="672" width="36" height="34" rx="6" fill="#2B2B2B"/>
+ <g id=frost fill="#E6EEF5">${[[980, 160], [1020, 240], [990, 330], [960, 410], [1030, 400], [1000, 200]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="9"/>`).join('')}
+  ${[[260, 300], [420, 250], [600, 310], [780, 260], [860, 330], [340, 600], [700, 620]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="7" opacity=".8"/>`).join('')}</g>
+ <g id=char><rect x="590" y="380" width="110" height="80" rx="8" fill="#1B1512"/><path d="M 600 420 l 15 -20 l 15 30 l 15 -30 l 15 30 l 15 -30 l 15 20" stroke="#F2C230" stroke-width="6" fill="none"/></g>
+ <g id=mag><circle cx="0" cy="0" r="80" fill="#FFFFFF" fill-opacity=".08" stroke="#F2C230" stroke-width="12"/><line x1="56" y1="56" x2="130" y2="130" stroke="#F2C230" stroke-width="18" stroke-linecap="round"/></g>
+ <g id=ins><rect x="170" y="355" width="870" height="130" rx="50" fill="#E8A8B8"/>
+  <g stroke="#D48C9E" stroke-width="5">${[230, 330, 430, 530, 630, 730, 830, 930].map(x => `<path d="M ${x} 370 q 20 50 0 100" fill="none"/>`).join('')}</g>
+  <g stroke="#FF7A2F" stroke-width="12" stroke-linecap="round" fill="none">${tapeLines(200, 960, 358, 124, 40)}</g></g>
+ ${XM('x1', 645, 240, 80)}${CHK('c1', 645, 240)}${XM('x2', 600, 240, 90)}${CHK('c2', 600, 240)}
+</svg>
+<div class=fact id=fact><b>Bare wires, or cracked or charred insulation? Replace the heat tape right away.</b><small>Source: U.S. Consumer Product Safety Commission</small></div>
+${END}`, HT_T, `
+show('h1',0,3000);show('h2',3000,6600);show('h3',6600,10000);show('h4',10000,13300);show('fact',13300,16500,300,300);
+document.getElementById('frost').animate([{opacity:1},{opacity:.5},{opacity:1}],{duration:1400,iterations:14,composite:'add'});
+document.getElementById('tape').animate([{opacity:1},{opacity:.55},{opacity:1}],{duration:1000,iterations:20,composite:'add'});
+show('cordin',0,3700,0,150,null);show('plugin',0,3700,0,150,null);show('cordout',3600,16500,150,300,null);show('plugout',3600,16500,150,300,null);
+${moveJs('mag', HT_T, [[0, 'translate(230px,420px)'], [4100, 'translate(230px,420px)'], [6300, 'translate(940px,420px)'], [7000, 'translate(645px,420px)'], [8600, 'translate(645px,420px)'], [HT_T, 'translate(645px,420px)']])}
+show('mag',3900,8600,300,300,null);
+show('char',6800,8800,300,500,null);show('x1',7300,8600,250,250,'scale(.4)');show('c1',9000,10000,250,250,'scale(.4)');
+show('ins',10200,12600,400,400,null);show('x2',11000,12600,250,250,'scale(.4)');show('c2',12700,13300,250,200,'scale(.4)');
+${endJs(16500, HT_T)}`);
+
 const EXPLAINERS = {
   heaters: { html: heater, secs: HEATER_T / 1000, sounds: [3.2, 4.6, 5.2, 7.0, 7.5, 9.8, 10.4, 12.6, 15.8, 18.8],
     caption: `Space heater season. 🔥\n\nGive it 3 feet on every side, plug it straight into the wall (never a power strip or extension cord), and turn it off when you leave the room or go to bed.\n\nPortable heaters cause just 3% of home heating fires, but 41% of the deadly ones (U.S. Fire Administration).\n\nShare this with your community. Departments, feel free to repost to your story.\n\n#firesafety #spaceheater #winterfiresafety #fireprevention #firedepartment #stationhq` },
@@ -857,6 +1013,12 @@ const EXPLAINERS = {
     caption: `Cold nights, electric blanket on. 🛏️\n\nNever fold it while it's on, don't let anything sit on top of it (other blankets or pets included), and don't tuck it in. Folded or covered blankets can overheat, and tucking can pinch the heating wires.\n\nCracks or breaks in the wiring or plug, or dark, charred or frayed spots on the blanket? Throw it out (U.S. Consumer Product Safety Commission).\n\nShare this with your community. Departments, feel free to repost to your story.\n\n#electricblanket #winterfiresafety #firesafety #fireprevention #firedepartment #stationhq` },
   vents: { html: vents, secs: VNT_T / 1000, sounds: [3.0, 4.0, 6.6, 8.8, 10.0, 11.3, 11.8, 13.3, 16.5],
     caption: `After the snow stops, take a walk around the outside of the house. ❄️\n\nClear the snow away from the vents for your furnace, dryer, stove and fireplace so carbon monoxide doesn't build up inside (U.S. Fire Administration, U.S. Consumer Product Safety Commission).\n\nMore than 150 people in the U.S. die every year from accidental non-fire carbon monoxide poisoning (U.S. Fire Administration).\n\nShare this with your community. Departments, feel free to repost to your story.\n\n#carbonmonoxide #winterstorm #wintersafety #firesafety #firedepartment #stationhq` },
+  outage: { html: outage, secs: OUT_T / 1000, sounds: [1.1, 3.0, 3.8, 5.8, 6.6, 8.2, 8.5, 10.0, 11.7, 13.3, 16.5],
+    caption: `Winter storm knocks the power out? 🔦\n\nUse flashlights, not candles, and stock up on extra batteries. Make sure your smoke alarm has a backup battery. And never fuel a generator while it's running. Spilling gas on a hot engine can start a fire (U.S. Fire Administration).\n\nOn average, 20 home candle fires are reported every day (U.S. Fire Administration, NFPA data).\n\nShare this with your community. Departments, feel free to repost to your story.\n\n#poweroutage #winterstorm #candlesafety #firesafety #firedepartment #stationhq` },
+  kerosene: { html: kerosene, secs: KER_T / 1000, sounds: [3.0, 3.7, 4.4, 6.6, 8.3, 9.0, 10.0, 11.6, 13.3, 16.5],
+    caption: `Running a kerosene heater this winter? 🔥\n\nUse only water-clear 1-K kerosene, never gasoline, and keep it in its own blue kerosene can. Turn the heater off, let it cool down, and refuel it outside. Keep it at least 3 feet from furniture and clothing. If it flares up, don't try to move it. Shut it off, and if that doesn't work, get out and call the fire department.\n\nEven small amounts of gasoline mixed with kerosene can greatly raise the risk of a fire or explosion (U.S. Consumer Product Safety Commission).\n\nShare this with your community. Departments, feel free to repost to your story.\n\n#keroseneheater #heatingsafety #winterfiresafety #firesafety #firedepartment #stationhq` },
+  heattape: { html: heattape, secs: HT_T / 1000, sounds: [3.0, 3.6, 6.6, 7.3, 9.0, 10.0, 11.0, 12.7, 13.3, 16.5],
+    caption: `Heat tape keeping your pipes from freezing this winter? 🧊\n\nUnplug it and check the whole length for bare wires or cracked or charred insulation. Wrap it directly on the pipe, never over insulation, and don't overlap it unless the instructions say you can. Not comfortable checking the wiring? Have a licensed electrician do it.\n\nBare wires, or cracked or charred insulation? Replace the heat tape right away (U.S. Consumer Product Safety Commission).\n\nShare this with your community. Departments, feel free to repost to your story.\n\n#frozenpipes #heattape #winterfiresafety #firesafety #firedepartment #stationhq` },
 };
 
 function soundTrack(file, secs, times) {
