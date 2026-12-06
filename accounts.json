@@ -10,8 +10,7 @@
     "boroughclips",
     "downdirtyfiretraining",
     "firetrainingandconsultants",
-    "eckert_335",
-    "bcfd.house.of.pain"
+    "eckert_335"
   ],
   "_note_picks": "Pages checked for the daily tap-to-repost list (no permission needed: you use Instagram's own Repost button).",
   "picks": [
@@ -37,8 +36,8 @@
     "gafirephotography"
   ],
   "_note_trusted": "Approved fire-video sources whose videos all count as live fire (skip the caption check).",
-  "cooldown_days": 14,
-  "_note_cooldown": "Each page is reposted at most once every 14 days (feed and Story combined). Jesse asked to slow down on Dec 2 after a page asked us to stop.",
+  "cooldown_days": 7,
+  "_note_cooldown": "Each page is reposted at most once every 7 days (feed and Story combined), and only 1 repost a day total. 14 days left nothing to post (Dec 2-6).",
   "approved_not_usable": {
     "bcfd_truck_5_": "Said yes, but Instagram returns 0 posts (personal/private account). Ask them to switch to a Business account."
   },
