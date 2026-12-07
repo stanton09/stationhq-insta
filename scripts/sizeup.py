@@ -11,6 +11,7 @@ text or informational graphics as original. So every repost gets:
   - a caption that leads with a shout-out to the creator, asks for tags and sends, and uses 5 hashtags.
 """
 import hashlib
+import json
 import pathlib
 import re
 import subprocess
@@ -53,9 +54,18 @@ def context_line(caption, limit=34):
     return first
 
 
-def question_for(code, caption):
+def label_for(user):
+    """Banner label for a page: 'Featured crew' only for real departments (accounts.json "labels")."""
+    try:
+        cfg = json.loads((pathlib.Path(__file__).resolve().parent.parent / "accounts.json").read_text())
+        return cfg.get("labels", {}).get((user or "").lstrip("@"), "Featured page")
+    except Exception:
+        return "Featured page"
+
+
+def question_for(code, caption, user=None):
     """Top banner text (kept under this name for callers)."""
-    return BANNER
+    return label_for(user) if user else BANNER
 
 
 BRAND = pathlib.Path(__file__).resolve().parent.parent / "brand"
@@ -196,7 +206,7 @@ def overlay_png(work, src, user, question, avatar=None):
 
 
 def caption_for(user, question, context, permalink):
-    lines = [f"🔥 Featured crew: @{user}"]
+    lines = [f"🔥 {label_for(user)}: @{user}"]
     lines += [
         f"Show @{user} some love and give them a follow.",
         "Tag your crew 👇 and send this to someone on your shift.",
@@ -209,7 +219,7 @@ def caption_for(user, question, context, permalink):
 def make_sizeup(src, out, work, user, code, caption, has_audio=True, max_seconds=MAX_SECONDS):
     """Re-encode src -> out: best 30 s, featured-crew graphics on. Returns (question, context, transformed)."""
     import firecut
-    question, context = question_for(code, caption), ""
+    question, context = question_for(code, caption, user), ""
     total = firecut.duration(src)
     start = firecut.best_window(src, max_seconds) if total > max_seconds + 1 else 0
     length = min(max_seconds, total - start)

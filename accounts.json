@@ -60,5 +60,14 @@
   "blocked": [
     "garden_state_size_up"
   ],
-  "_note_blocked": "Pages that asked us to stop. Never repost, capture or story anything from them."
+  "_note_blocked": "Pages that asked us to stop. Never repost, capture or story anything from them.",
+  "labels": {
+    "tall28guy": "Featured fire photographer",
+    "gafirephotography": "Featured fire photographer",
+    "westmetrofire": "Featured crew",
+    "engine4ladder_bfd": "Featured crew",
+    "downdirtyfiretraining": "Featured training",
+    "firetrainingandconsultants": "Featured training"
+  },
+  "_note_labels": "Banner + caption label per page. Only real departments get 'Featured crew'; anyone not listed gets 'Featured page'."
 }
