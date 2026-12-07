@@ -1,6 +1,6 @@
 {
  "_how": "Weekly PA Fire Jobs carousel (scripts/jobs.py, REGION=pa). Only list openings confirmed open on an official department/town/civil-service page. 'verified' = date last confirmed. Openings not re-verified within 8 days or past deadline are dropped automatically. deadline: 'rolling' or YYYY-MM-DD. type: 'per diem' or 'career'.",
- "updated": "2026-11-30",
+ "updated": "2026-12-07",
  "exam": null,
  "jobs": [
   {
@@ -17,8 +17,8 @@
    ],
    "deadline": "2026-12-30",
    "apply": "Application to City HR, 10 E. Church St (fee)",
-   "source": "https://www.bethlehem-pa.gov/Careers",
-   "verified": "2026-11-30"
+   "source": "https://www.bethlehem-pa.gov/careers/",
+   "verified": "2026-12-07"
   },
   {
    "id": "millcreek-pt-ff",
@@ -29,13 +29,30 @@
    "title": "Part-Time Firefighter",
    "pay": "See posting",
    "needs": [
-    "Ongoing part-time hiring",
-    "Testing via National Testing Network"
+    "Part-time apps taken anytime",
+    "See township application packet"
    ],
    "deadline": "rolling",
-   "apply": "Township 'Join the MFD' page",
-   "source": "https://millcreektownship.com/415/Join-the-MFD",
-   "verified": "2026-11-30"
+   "apply": "Email packet to hr@millcreektownship.com",
+   "source": "https://www.millcreektownship.com/DocumentCenter/View/4488/Firefighter-Application-Packet-04-09-2026",
+   "verified": "2026-12-07"
+  },
+  {
+   "id": "lower-paxton-career-ff",
+   "dept": "Lower Paxton Twp Bureau of Fire",
+   "town": "Lower Paxton Township",
+   "county": "Dauphin",
+   "type": "career",
+   "title": "Career Firefighter",
+   "pay": "See posting",
+   "needs": [
+    "See posting for requirements",
+    "Online application required"
+   ],
+   "deadline": "2027-01-04",
+   "apply": "Apply via link on lowerpaxton-pa.gov",
+   "source": "https://www.lowerpaxton-pa.gov/",
+   "verified": "2026-12-07"
   }
  ]
 }

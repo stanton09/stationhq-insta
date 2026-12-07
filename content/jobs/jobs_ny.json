@@ -1,6 +1,6 @@
 {
  "_how": "Weekly NY Fire Jobs carousel (scripts/jobs.py, REGION=ny). Only list openings confirmed open on an official department/town/civil-service page. 'verified' = date last confirmed. Openings not re-verified within 8 days or past deadline are dropped automatically. deadline: 'rolling' or YYYY-MM-DD. type: 'per diem' or 'career'.",
- "updated": "2026-11-30",
+ "updated": "2026-12-07",
  "exam": null,
  "jobs": [
   {
@@ -17,42 +17,25 @@
    ],
    "deadline": "2026-12-31",
    "apply": "jobs.albanyny.gov (online application)",
-   "source": "https://jobs.albanyny.gov/default/show_accountment/14029",
-   "verified": "2026-11-30"
+   "source": "https://jobs.albanyny.gov/jobopps",
+   "verified": "2026-12-07"
   },
   {
-   "id": "herkimer-co-ff-60058060",
-   "dept": "Herkimer, Ilion & Little Falls FDs",
-   "town": "Herkimer / Ilion / Little Falls",
-   "county": "Herkimer",
+   "id": "steuben-co-ff-1041",
+   "dept": "Steuben County Civil Service",
+   "town": "Steuben County",
+   "county": "Steuben",
    "type": "career",
-   "title": "Firefighter (Exam #60058060)",
+   "title": "Firefighter (Open Competitive Exam)",
    "pay": "See posting",
    "needs": [
-    "18+, HS diploma or equivalent",
-    "EMT cert within 1 yr of appt"
+    "Civil service exam application",
+    "See county posting for reqs"
    ],
-   "deadline": "2026-12-04",
-   "apply": "Herkimer Co. Personnel app + $25 fee; exam Jan 9",
-   "source": "https://herkimercountyny.gov/download/document.php?docid=4489",
-   "verified": "2026-11-30"
-  },
-  {
-   "id": "stlawrence-co-firedriver-60073860",
-   "dept": "Ogdensburg FD (St. Lawrence Co. exam)",
-   "town": "Ogdensburg",
-   "county": "St. Lawrence",
-   "type": "career",
-   "title": "Fire Driver-Firefighter (Exam #60073-860)",
-   "pay": "See posting",
-   "needs": [
-    "HS diploma or equivalent",
-    "Valid NYS driver's license"
-   ],
-   "deadline": "2026-12-09",
-   "apply": "Mail app + $17.50 fee to 48 Court St, Canton",
-   "source": "https://stlaw-portal.mycivilservice.com/main/show_announcement/2265",
-   "verified": "2026-11-30"
+   "deadline": "2026-12-16",
+   "apply": "Apply on steubencountyny.gov Jobs page",
+   "source": "https://steubencountyny.gov/Jobs.aspx",
+   "verified": "2026-12-07"
   }
  ]
 }
