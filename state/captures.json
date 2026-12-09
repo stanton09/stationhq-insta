@@ -419,7 +419,7 @@
       "source_seconds": 19,
       "start": 0,
       "asset": "bcfd_truck_5__CyFJJnLM3NU.mp4",
-      "posted": false
+      "posted": true
     },
     "dhynd52_DdsVTHmOQ4Z": {
       "user": "dhynd52",
@@ -2478,7 +2478,7 @@
       "posted": false
     }
   },
-  "last_day": "2026-12-08",
+  "last_day": "2026-12-09",
   "today_count": 1,
   "hold_until": {
     "garden_state_size_up": "2026-11-13"
