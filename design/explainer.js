@@ -978,6 +978,135 @@ show('char',6800,8800,300,500,null);show('x1',7300,8600,250,250,'scale(.4)');sho
 show('ins',10200,12600,400,400,null);show('x2',11000,12600,250,250,'scale(.4)');show('c2',12700,13300,250,200,'scale(.4)');
 ${endJs(16500, HT_T)}`);
 
+// ---------------- Holiday decorations near heat (USFA + CPSC) ----------------
+const DEC_T = 19500;
+const decor = page(`
+<div class=hl id=h1>Decking<br><em>the halls?</em></div>
+<div class=hl id=h2>Keep it <em>away</em><br>from heat</div>
+<div class=hl id=h3>Trim with<br><em>flame-resistant</em></div>
+<div class=hl id=h4>Keep <em>doorways</em><br>clear</div>
+<svg class=ill viewBox="0 0 1080 900">${ROOM}
+ <rect x="60" y="380" width="260" height="320" fill="#4A3B33"/><rect x="40" y="360" width="300" height="26" rx="6" fill="#5C4A40"/>
+ <rect x="110" y="470" width="160" height="230" rx="70" fill="#0B0D10"/>
+ <g id=dfire><path d="M 190 690 c -40 -30 -30 -80 0 -120 c 30 40 40 90 0 120 z" fill="#FF7A2F"/><path d="M 190 690 c -20 -20 -16 -50 0 -70 c 16 20 20 50 0 70 z" fill="#F2C230"/></g>
+ <rect x="900" y="300" width="150" height="400" rx="6" fill="#5C4A40"/><circle cx="925" cy="510" r="10" fill="#C9A86A"/>
+ <g transform="translate(700,0)">
+  <polygon points="0,180 -150,560 150,560" fill="#2F7D4A"/><polygon points="0,140 -120,420 120,420" fill="#38915A"/><polygon points="0,110 -90,300 90,300" fill="#43A866"/>
+  <polygon points="0,80 14,112 48,112 20,132 30,166 0,146 -30,166 -20,132 -48,112 -14,112" fill="#F2C230"/>
+  ${[[-60, 380, '#E0312B'], [50, 330, '#F2C230'], [-30, 480, '#5BA8FF'], [80, 500, '#E0312B'], [10, 240, '#5BA8FF']].map(([x, y, c]) => `<circle cx="${x}" cy="${y}" r="16" fill="${c}"/>`).join('')}
+  <g id=trim stroke="#E6EEF5" stroke-width="7" fill="none" stroke-linecap="round" opacity=".9">
+   <path d="M -60 250 q 60 40 120 -10"/><path d="M -95 360 q 95 50 190 -10"/><path d="M -125 470 q 125 55 250 -10"/></g>
+  <rect x="-20" y="560" width="40" height="60" fill="#6B4A2E"/>
+ </g>
+ <g id=gifts><rect x="-70" y="610" width="90" height="90" rx="6" fill="#E0312B"/><rect x="-30" y="610" width="12" height="90" fill="#F2C230"/><rect x="-70" y="648" width="90" height="12" fill="#F2C230"/>
+  <rect x="25" y="640" width="80" height="60" rx="6" fill="#5BA8FF"/><rect x="59" y="640" width="12" height="60" fill="#fff"/>
+  <path d="M -24 610 c -20 -26 -36 -6 0 0 c 20 -26 36 -6 0 0" stroke="#F2C230" stroke-width="7" fill="none"/></g>
+ <g id=bigbox><rect x="915" y="500" width="120" height="200" rx="8" fill="#B5443B"/><rect x="965" y="500" width="20" height="200" fill="#F2C230"/><rect x="915" y="590" width="120" height="18" fill="#F2C230"/></g>
+ <g id=tag><line x1="560" y1="265" x2="620" y2="300" stroke="#F2C230" stroke-width="5"/>
+  <rect x="300" y="220" width="300" height="84" rx="16" fill="#F2C230"/>
+  <text x="450" y="276" text-anchor="middle" font-family="BC" font-weight="800" font-size="40" fill="#1F242C">FLAME-RESISTANT</text></g>
+ <path id=exitp d="M 480 820 L 975 820 L 975 720" stroke="#2EA05A" stroke-width="14" fill="none" stroke-dasharray="20 14" stroke-linecap="round"/>
+ ${XM('x1', 415, 520, 80)}${CHK('c1', 660, 520)}${CHK('c2', 450, 150)}${XM('x2', 975, 600, 85)}${CHK('c3', 975, 220)}
+</svg>
+<div class=fact id=fact><b>Nearly half of holiday decoration fires happen because decorations are too close to a heat source.</b><small>Source: U.S. Fire Administration</small></div>
+${END}`, DEC_T, `
+show('h1',0,3000);show('h2',3000,6600);show('h3',6600,10000);show('h4',10000,13300);show('fact',13300,16500,300,300);
+document.getElementById('dfire').animate([{transform:'scale(1)'},{transform:'scale(1.06,1.12)'},{transform:'scale(1)'}],{duration:700,iterations:24});
+document.getElementById('dfire').style.transformOrigin='center bottom';
+${moveJs('gifts', DEC_T, [[0, 'translateX(400px)'], [4300, 'translateX(400px)'], [5200, 'translateX(660px)'], [DEC_T, 'translateX(660px)']])}
+show('x1',3300,4500,250,250,'scale(.4)');show('c1',5400,6600,250,250,'scale(.4)');
+show('tag',6900,10000,300,300,'translateY(-30px)');show('trim',7300,16500,400,300,null);show('c2',8000,10000,250,250,'scale(.4)');
+show('bigbox',0,11800,0,500,null);show('x2',10300,11500,250,250,'scale(.4)');
+show('exitp',11800,16500,400,300,null);show('c3',12200,13300,250,250,'scale(.4)');
+${endJs(16500, DEC_T)}`);
+
+// ---------------- Outdoor holiday lights (CPSC) ----------------
+const OL_T = 19500;
+const roofPts = (() => { const p = []; for (let i = 0; i <= 7; i++) p.push([100 + i * 320 / 7, 370 - i * 230 / 7]); for (let i = 1; i <= 7; i++) p.push([420 + i * 320 / 7, 140 + i * 230 / 7]); return p; })();
+const BULBC = ['#E0312B', '#2EA05A', '#F2C230', '#5BA8FF'];
+const bulbs = (odd) => roofPts.map(([x, y], i) => (i % 2 === odd) ? `<circle cx="${x}" cy="${y + 22}" r="26" fill="${BULBC[i % 4]}" opacity=".3"/><ellipse cx="${x}" cy="${y + 22}" rx="11" ry="16" fill="${BULBC[i % 4]}"/>` : '').join('');
+const outdoorlights = page(`
+<div class=hl id=h1>Lights going<br><em>up outside?</em></div>
+<div class=hl id=h2>Labeled for<br><em>outdoor use</em></div>
+<div class=hl id=h3>Plug into a<br><em>GFCI</em> outlet</div>
+<div class=hl id=h4><em>Off</em> when you<br>go to bed</div>
+<svg class=ill viewBox="0 0 1080 900">
+ <rect x="0" y="0" width="1080" height="900" fill="#0F1622"/>
+ <g fill="#E6EEF5">${[[60, 60], [250, 40], [520, 70], [760, 50], [1010, 90], [880, 260], [60, 240]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="4"/>`).join('')}</g>
+ <rect x="0" y="760" width="1080" height="140" fill="#DCE4EE"/>
+ <rect x="140" y="360" width="560" height="400" fill="#2B3E5A"/><polygon points="100,370 420,140 740,370" fill="#1E2C40"/>
+ <rect x="380" y="560" width="110" height="200" fill="#5C4A40"/><circle cx="470" cy="660" r="8" fill="#C9A86A"/>
+ <rect x="200" y="450" width="120" height="100" fill="#3E5677"/><rect id=win1 x="200" y="450" width="120" height="100" fill="#F2C230" opacity=".85"/>
+ <rect x="540" y="430" width="110" height="100" fill="#3E5677"/><rect id=win2 x="540" y="430" width="110" height="100" fill="#F2C230" opacity=".85"/>
+ <polyline points="100,392 420,162 740,392" stroke="#2B2B2B" stroke-width="5" fill="none"/>
+ <g id=bulbs><g id=ba>${bulbs(0)}</g><g id=bb>${bulbs(1)}</g></g>
+ <g id=outlet3><rect x="590" y="600" width="100" height="120" rx="12" fill="#EDE6D6"/><rect x="610" y="618" width="60" height="84" rx="8" fill="#C9C0AE"/>
+  <rect x="620" y="652" width="18" height="14" rx="3" fill="#E0312B"/><rect x="642" y="652" width="18" height="14" rx="3" fill="#2B2B2B"/>
+  <rect x="626" y="628" width="6" height="16" rx="2" fill="#5A5246"/><rect x="648" y="628" width="6" height="16" rx="2" fill="#5A5246"/></g>
+ <text id=gfcil x="640" y="752" text-anchor="middle" font-family="BC" font-weight="800" font-size="40" fill="#F2C230">GFCI</text>
+ <path id=cordout d="M 740 392 C 800 480, 820 640, 800 770" stroke="#2B2B2B" stroke-width="9" fill="none"/>
+ <rect id=plugout x="784" y="764" width="32" height="34" rx="6" fill="#2B2B2B"/>
+ <path id=cordin d="M 740 392 C 800 480, 760 640, 655 640" stroke="#2B2B2B" stroke-width="9" fill="none"/>
+ <rect id=plugin x="626" y="622" width="30" height="34" rx="6" fill="#2B2B2B"/>
+ <g id=boxbad><rect x="780" y="170" width="250" height="160" rx="16" fill="#8B929C"/><text x="905" y="240" text-anchor="middle" font-family="BC" font-weight="800" font-size="48" fill="#1F242C">INDOOR</text><text x="905" y="292" text-anchor="middle" font-family="BC" font-weight="800" font-size="48" fill="#1F242C">ONLY</text></g>
+ <g id=boxgood><rect x="780" y="170" width="250" height="160" rx="16" fill="#2EA05A"/><text x="905" y="240" text-anchor="middle" font-family="BC" font-weight="800" font-size="48" fill="#fff">OUTDOOR</text><text x="905" y="292" text-anchor="middle" font-family="BC" font-weight="800" font-size="48" fill="#fff">USE</text></g>
+ <g id=moon><circle cx="900" cy="170" r="80" fill="#F2E7B8"/><circle cx="940" cy="140" r="72" fill="#0F1622"/>
+  <text x="975" y="120" font-family="BC" font-weight="800" font-size="64" fill="#F2E7B8">Z</text><text x="1025" y="70" font-family="BC" font-weight="800" font-size="44" fill="#F2E7B8">Z</text></g>
+ ${XM('x1', 905, 250, 95)}${CHK('c1', 1020, 170)}${CHK('c2', 820, 610)}${CHK('c3', 900, 340)}
+</svg>
+<div class=fact id=fact><b>Turn off all holiday lights when you go to bed or leave the house. They could short out and start a fire.</b><small>Source: U.S. Consumer Product Safety Commission</small></div>
+${END}`, OL_T, `
+show('h1',0,3000);show('h2',3000,6600);show('h3',6600,10000);show('h4',10000,13300);show('fact',13300,16500,300,300);
+document.getElementById('ba').animate([{opacity:1},{opacity:.35},{opacity:1}],{duration:900,iterations:22});
+document.getElementById('bb').animate([{opacity:.35},{opacity:1},{opacity:.35}],{duration:900,iterations:22});
+${fadeJs('bulbs', OL_T, [[0, 1], [10600, 1], [11000, 0], [OL_T, 0]])}
+${fadeJs('win1', OL_T, [[0, .85], [10800, .85], [11200, 0], [OL_T, 0]])}
+${fadeJs('win2', OL_T, [[0, .85], [10900, .85], [11300, 0], [OL_T, 0]])}
+show('boxbad',3200,4900,300,250,'translateY(-30px)');show('x1',3800,4900,250,250,'scale(.4)');
+show('boxgood',4900,6600,250,300,null);show('c1',5300,6600,250,250,'scale(.4)');
+show('cordout',0,7700,0,150,null);show('plugout',0,7700,0,150,null);show('cordin',7600,16500,150,300,null);show('plugin',7600,16500,150,300,null);
+show('gfcil',7000,10000,300,300,null);show('c2',8100,10000,250,250,'scale(.4)');
+show('moon',10200,16500,350,300,'translateY(-30px)');show('c3',11500,13300,250,250,'scale(.4)');
+${endJs(16500, OL_T)}`);
+
+// ---------------- Matches and lighters out of reach (USFA) ----------------
+const LIT_T = 19500;
+const lighters = page(`
+<div class=hl id=h1>Kids home for<br><em>winter break?</em></div>
+<div class=hl id=h2>Matches and<br>lighters <em>up high</em></div>
+<div class=hl id=h3>In a <em>locked</em><br>cabinet</div>
+<div class=hl id=h4>Found one?<br><em>Tell an adult</em></div>
+<svg class=ill viewBox="0 0 1080 900">${ROOM}
+ <rect x="620" y="80" width="380" height="200" rx="8" fill="#5C4A40"/><rect x="640" y="100" width="340" height="160" fill="#2A221C"/>
+ <rect x="640" y="245" width="340" height="12" fill="#6B5A48"/>
+ <rect x="520" y="520" width="560" height="30" fill="#8B929C"/><rect x="540" y="550" width="520" height="150" fill="#4A505A"/>
+ <rect x="560" y="570" width="230" height="110" rx="8" fill="#555C67"/><rect x="810" y="570" width="230" height="110" rx="8" fill="#555C67"/>
+ <rect x="930" y="430" width="50" height="90" rx="8" fill="#F2E7D0"/><rect x="952" y="412" width="6" height="20" fill="#3A2A22"/>
+ <g id=items><rect x="0" y="-44" width="100" height="44" rx="6" fill="#E0312B"/><rect x="0" y="-16" width="100" height="10" fill="#7A2A26"/>
+  <rect x="120" y="-74" width="34" height="74" rx="8" fill="#2F6FD6"/><rect x="122" y="-92" width="30" height="20" rx="4" fill="#C9CFD8"/></g>
+ <g id=kid><rect x="395" y="600" width="24" height="100" rx="10" fill="#33465F"/><rect x="430" y="600" width="24" height="100" rx="10" fill="#33465F"/>
+  <rect x="385" y="500" width="80" height="120" rx="30" fill="#5BA8FF"/><circle cx="425" cy="455" r="44" fill="#E0A77F"/>
+  <path d="M 450 525 L 540 480" stroke="#5BA8FF" stroke-width="24" stroke-linecap="round"/></g>
+ <g id=cdoor><rect x="620" y="80" width="190" height="200" rx="8" fill="#6B5A48" stroke="#4A3B33" stroke-width="6"/><rect x="810" y="80" width="190" height="200" rx="8" fill="#6B5A48" stroke="#4A3B33" stroke-width="6"/>
+  <rect x="780" y="150" width="12" height="50" rx="5" fill="#C9A86A"/><rect x="828" y="150" width="12" height="50" rx="5" fill="#C9A86A"/></g>
+ <g id=lock><path d="M 795 205 v -22 a 15 15 0 0 1 30 0 v 22" stroke="#C9CFD8" stroke-width="9" fill="none"/><rect x="782" y="203" width="56" height="46" rx="8" fill="#F2C230"/><circle cx="810" cy="222" r="7" fill="#1F242C"/></g>
+ <g id=adult><rect x="90" y="560" width="34" height="140" rx="12" fill="#33465F"/><rect x="136" y="560" width="34" height="140" rx="12" fill="#33465F"/>
+  <rect x="78" y="380" width="104" height="200" rx="40" fill="#2EA05A"/><circle cx="130" cy="325" r="50" fill="#C68A64"/></g>
+ <g id=floorl><rect x="290" y="760" width="74" height="30" rx="8" fill="#2F6FD6"/><rect x="272" y="762" width="20" height="26" rx="4" fill="#C9CFD8"/></g>
+ <g id=bub><rect x="240" y="230" width="360" height="120" rx="30" fill="#fff"/><path d="M 400 345 l 20 50 l 30 -50 z" fill="#fff"/>
+  <text x="420" y="308" text-anchor="middle" font-family="BC" font-weight="800" font-size="50" fill="#1F242C">I FOUND ONE!</text></g>
+ ${XM('x1', 690, 420, 85)}${CHK('c1', 560, 180)}${CHK('c2', 560, 180)}${CHK('c3', 130, 200)}
+</svg>
+<div class=fact id=fact><b>Never play with lighters or matches when you're with your kids. They may try to do the same.</b><small>Source: U.S. Fire Administration</small></div>
+${END}`, LIT_T, `
+show('h1',0,3000);show('h2',3000,6600);show('h3',6600,10000);show('h4',10000,13300);show('fact',13300,16500,300,300);
+show('x1',1400,3200,250,250,'scale(.4)');
+${moveJs('items', LIT_T, [[0, 'translate(620px,520px)'], [3400, 'translate(620px,520px)'], [4400, 'translate(700px,245px)'], [LIT_T, 'translate(700px,245px)']])}
+show('c1',4700,6600,250,250,'scale(.4)');
+show('cdoor',6900,16500,350,300,null);show('lock',7500,16500,300,300,'scale(.4)');show('c2',8200,10000,250,250,'scale(.4)');
+show('floorl',10100,16500,300,300,null);show('bub',10500,13300,300,300,'scale(.6)');show('adult',10200,16500,400,300,null);show('c3',11500,13300,250,250,'scale(.4)');
+${endJs(16500, LIT_T)}`);
+
 const EXPLAINERS = {
   heaters: { html: heater, secs: HEATER_T / 1000, sounds: [3.2, 4.6, 5.2, 7.0, 7.5, 9.8, 10.4, 12.6, 15.8, 18.8],
     caption: `Space heater season. 🔥\n\nGive it 3 feet on every side, plug it straight into the wall (never a power strip or extension cord), and turn it off when you leave the room or go to bed.\n\nPortable heaters cause just 3% of home heating fires, but 41% of the deadly ones (U.S. Fire Administration).\n\nShare this with your community. Departments, feel free to repost to your story.\n\n#firesafety #spaceheater #winterfiresafety #fireprevention #firedepartment #stationhq` },
@@ -1019,6 +1148,12 @@ const EXPLAINERS = {
     caption: `Running a kerosene heater this winter? 🔥\n\nUse only water-clear 1-K kerosene, never gasoline, and keep it in its own blue kerosene can. Turn the heater off, let it cool down, and refuel it outside. Keep it at least 3 feet from furniture and clothing. If it flares up, don't try to move it. Shut it off, and if that doesn't work, get out and call the fire department.\n\nEven small amounts of gasoline mixed with kerosene can greatly raise the risk of a fire or explosion (U.S. Consumer Product Safety Commission).\n\nShare this with your community. Departments, feel free to repost to your story.\n\n#keroseneheater #heatingsafety #winterfiresafety #firesafety #firedepartment #stationhq` },
   heattape: { html: heattape, secs: HT_T / 1000, sounds: [3.0, 3.6, 6.6, 7.3, 9.0, 10.0, 11.0, 12.7, 13.3, 16.5],
     caption: `Heat tape keeping your pipes from freezing this winter? 🧊\n\nUnplug it and check the whole length for bare wires or cracked or charred insulation. Wrap it directly on the pipe, never over insulation, and don't overlap it unless the instructions say you can. Not comfortable checking the wiring? Have a licensed electrician do it.\n\nBare wires, or cracked or charred insulation? Replace the heat tape right away (U.S. Consumer Product Safety Commission).\n\nShare this with your community. Departments, feel free to repost to your story.\n\n#frozenpipes #heattape #winterfiresafety #firesafety #firedepartment #stationhq` },
+  decor: { html: decor, secs: DEC_T / 1000, sounds: [3.0, 3.3, 5.4, 6.6, 8.0, 10.0, 10.3, 12.2, 13.3, 16.5],
+    caption: `Decking the halls this week? 🎄\n\nKeep the tree away from fireplaces, vents and radiators, and keep decorations away from heat sources too. Trim the tree with only non-combustible or flame-resistant materials, and keep the tree and decorations out of doorways (U.S. Consumer Product Safety Commission).\n\nNearly half of holiday decoration fires happen because decorations are placed too close to a heat source (U.S. Fire Administration).\n\nShare this with your community. Departments, feel free to repost to your story.\n\n#holidaydecorating #holidayfiresafety #firesafety #fireprevention #firedepartment #stationhq` },
+  outdoorlights: { html: outdoorlights, secs: OL_T / 1000, sounds: [3.0, 3.8, 4.9, 5.3, 6.6, 7.6, 8.1, 10.0, 11.0, 11.5, 13.3, 16.5],
+    caption: `Putting lights up outside? 💡\n\nCheck the label to make sure they're certified for outdoor use, stick with lights tested by a recognized lab like UL or ETL, and plug them into a GFCI-protected outlet or a portable GFCI. Using an extension cord? Make sure it's rated for the job.\n\nTurn off all holiday lights when you go to bed or leave the house. They could short out and start a fire (U.S. Consumer Product Safety Commission).\n\nShare this with your community. Departments, feel free to repost to your story.\n\n#holidaylights #christmaslights #holidayfiresafety #firesafety #firedepartment #stationhq` },
+  lighters: { html: lighters, secs: LIT_T / 1000, sounds: [1.4, 3.0, 4.7, 6.6, 7.5, 8.2, 10.0, 10.5, 11.5, 13.3, 16.5],
+    caption: `Kids are home for winter break, and there are candles all over the house. 🕯️\n\nKeep matches and lighters up high in a locked cabinet where kids can't reach them. And teach them the rule: never touch matches, lighters or candles. If you find one, tell an adult.\n\nNever play with lighters or matches when you're with your kids. They may try to do the same (U.S. Fire Administration).\n\nShare this with your community. Departments, feel free to repost to your story.\n\n#kidsfiresafety #winterbreak #holidayfiresafety #firesafety #firedepartment #stationhq` },
 };
 
 function soundTrack(file, secs, times) {
