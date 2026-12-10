@@ -1585,7 +1585,7 @@
       "source_seconds": 10,
       "start": 0,
       "asset": "dhynd52_C-ePcGUsYU4.mp4",
-      "posted": false
+      "posted": true
     },
     "dhynd52_C43emtLLqd1": {
       "user": "dhynd52",
@@ -2479,7 +2479,7 @@
       "posted": false
     }
   },
-  "last_day": "2026-12-09",
+  "last_day": "2026-12-10",
   "today_count": 1,
   "hold_until": {
     "garden_state_size_up": "2026-11-13"
