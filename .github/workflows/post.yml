@@ -29,7 +29,7 @@ on:
       job:
         description: "What to run"
         type: choice
-        options: [own, repost, picks, scout, nist, dvids, capture, metasetup, graphtest, safetybuild, safety, safetypick, evening, jobs, report, comments, reply, story, refill, hype, restory, fetch, morning, afternoon, carousel]
+        options: [own, repost, picks, scout, nist, dvids, capture, metasetup, graphtest, safetybuild, safety, safetypick, evening, jobs, report, comments, reply, story, refill, hype, restory, fetch, morning, afternoon, carousel, entries]
         default: own
       dry_run:
         description: "Dry run (don't actually post)"
@@ -179,6 +179,12 @@ jobs:
         env:
           PAYLOAD: ${{ inputs.payload }}
         run: pip install -q Pillow && cd scripts && python carousel.py "$PAYLOAD"
+
+      - name: Giveaway entrants (payload = media id)
+        if: steps.pick.outputs.job == 'entries'
+        env:
+          PAYLOAD: ${{ inputs.payload }}
+        run: cd scripts && python entries.py "$PAYLOAD"
 
       - name: Build fire-safety posts
         if: steps.pick.outputs.job == 'safetybuild'

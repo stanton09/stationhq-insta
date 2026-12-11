@@ -1,0 +1,45 @@
+"""Giveaway entrants from one of our posts' comments.
+python entries.py <media_id> [deadline_utc]  ->  writes state/entries_<media_id>.json and prints a summary.
+An entry = a top-level comment, posted before the deadline, that @mentions at least 2 other accounts
+(not us or our partner). One entry per person (duplicates collapse to their first qualifying comment)."""
+import json, os, pathlib, re, sys
+import graph
+
+ROOT = pathlib.Path(__file__).resolve().parent.parent
+mid = (sys.argv[1] if len(sys.argv) > 1 else os.environ.get("PAYLOAD", "")).strip()
+deadline = sys.argv[2] if len(sys.argv) > 2 else "2026-12-14T04:59:59+0000"  # Dec 13 11:59:59 PM ET
+me = json.loads((ROOT / "state" / "ig_account.json").read_text())["username"].lower()
+HOSTS = {me, "xsense.global"}
+TAG = re.compile(r"@([A-Za-z0-9._]+)")
+
+comments, after = [], None
+while True:
+    params = dict(fields="id,text,username,timestamp", limit=50)
+    if after:
+        params["after"] = after
+    r = graph.call("GET", f"{mid}/comments", **params)
+    comments += r.get("data", [])
+    after = (r.get("paging") or {}).get("cursors", {}).get("after") if (r.get("paging") or {}).get("next") else None
+    if not after:
+        break
+
+def ts(t): return t.replace("Z", "+0000")
+entrants, why_not = {}, {"late": 0, "under 2 tags": 0, "host": 0, "duplicate": 0}
+for c in sorted(comments, key=lambda c: c["timestamp"]):
+    u = (c.get("username") or "").lower()
+    if u in HOSTS:
+        why_not["host"] += 1; continue
+    if ts(c["timestamp"]) > deadline:
+        why_not["late"] += 1; continue
+    tags = {t.lower().rstrip(".") for t in TAG.findall(c.get("text") or "")} - HOSTS - {u}
+    if len(tags) < 2:
+        why_not["under 2 tags"] += 1; continue
+    if u in entrants:
+        why_not["duplicate"] += 1; continue
+    entrants[u] = {"user": c["username"], "comment": c["text"], "time": c["timestamp"]}
+
+out = {"media_id": mid, "deadline": deadline, "total_comments": len(comments),
+       "eligible": len(entrants), "excluded": why_not, "entrants": list(entrants.values())}
+(ROOT / "state" / f"entries_{mid}.json").write_text(json.dumps(out, indent=1, ensure_ascii=False))
+print(f"{len(comments)} comments, {len(entrants)} eligible entrants; excluded: {why_not}")
+print("ENTRANTS: " + ", ".join("@" + e["user"] for e in entrants.values()))
