@@ -148,6 +148,57 @@ def _pick_track(style="metal"):
     raise RuntimeError("No Instagram music found")
 
 
+# Hand-picked Kevin MacLeod tracks (incompetech.com, CC BY 4.0) in brand/roy. Heavy/driving ones for fire footage.
+OWN_TRACKS = {
+    "metal": [("music_ready_aim_fire.mp3", "Ready Aim Fire"), ("music_fearless_first.mp3", "Fearless First"),
+              ("music_guts_and_bourbon.mp3", "Guts and Bourbon")],
+    "calm": [("music_montauk_point.mp3", "Montauk Point"), ("music_carefree.mp3", "Carefree")],
+}
+
+
+def _own_music(url, under=False, style="metal"):
+    """Download the hosted clip, mix one of our own tracks in (under the clip's sound, or replacing it),
+    host the result and return (new_url, caption credit line)."""
+    import random, subprocess, tempfile, time, urllib.request, pathlib
+    import media_host
+    work = pathlib.Path(tempfile.mkdtemp())
+    src = work / "in.mp4"
+    for i in range(12):
+        try:
+            urllib.request.urlretrieve(url, src)
+            break
+        except Exception:
+            time.sleep(5)
+    else:
+        raise RuntimeError("couldn't download the clip to add music")
+    fname, title = random.choice(OWN_TRACKS.get(style) or OWN_TRACKS["metal"])
+    track = pathlib.Path(__file__).resolve().parent.parent / "brand" / "roy" / fname
+    dur = float(subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", str(src)],
+                               capture_output=True, text=True, check=True).stdout.strip())
+    has_a = bool(subprocess.run(["ffprobe", "-v", "error", "-select_streams", "a", "-show_entries", "stream=index",
+                                 "-of", "csv=p=0", str(src)], capture_output=True, text=True).stdout.strip())
+    fade = f"afade=t=in:d=0.6,afade=t=out:st={max(dur - 1.5, 0):.2f}:d=1.5"
+    if under and has_a:
+        flt = f"[1:a]volume=0.35,{fade}[m];[0:a][m]amix=inputs=2:duration=first:normalize=0[a]"
+    else:
+        flt = f"[1:a]volume=0.9,{fade}[a]"
+    out = work / "with_music.mp4"
+    subprocess.run(["ffmpeg", "-y", "-v", "error", "-i", str(src), "-i", str(track), "-filter_complex", flt,
+                    "-map", "0:v:0", "-map", "[a]", "-c:v", "copy", "-c:a", "aac", "-b:a", "160k", "-ar", "44100",
+                    "-t", f"{dur:.2f}", "-movflags", "+faststart", str(out)], check=True)
+    new = media_host.host_file(out, work)
+    for i in range(24):  # raw.githubusercontent can 404 right after the push
+        try:
+            with urllib.request.urlopen(urllib.request.Request(new, method="HEAD"), timeout=20) as r:
+                if r.status == 200:
+                    break
+        except Exception:
+            pass
+        time.sleep(5)
+    print(f"Music: '{title}' by Kevin MacLeod mixed in ({'under clip audio' if under and has_a else 'as the soundtrack'})")
+    return new, f"🎵 \"{title}\" Kevin MacLeod (incompetech.com), CC BY 4.0"
+
+
 def publish(kind, url, caption, optional=False, collaborators=None, music=False, first_comment=None,
             music_style="metal", cover_url=None, story=True, source=None):
     """kind: IMAGE or REELS. optional=True for reposts.
@@ -158,15 +209,13 @@ def publish(kind, url, caption, optional=False, collaborators=None, music=False,
     if graph.available():
         audio = None
         if music and kind == "REELS":
+            # Our own hand-picked tracks mixed into the file. Instagram's Sound Collection search returned
+            # random pop songs (Dec 11: "La La La" on a live-fire video), so it isn't used any more.
             try:
-                track = _pick_track(music_style)
+                url, credit = _own_music(url, under=(music == "under"), style=music_style)
+                caption = caption.rstrip() + "\n\n" + credit
             except Exception as e:  # never lose a post over the music
-                print(f"Music skipped: {str(e)[:150]}")
-                track = None
-            if track and music == "under":  # clip keeps its sirens/air horns; track sits underneath
-                audio = {"audio_id": track, "audio_volume": 35, "video_volume": 100}
-            elif track:  # clip's own song was stripped: track carries the sound
-                audio = {"audio_id": track, "audio_volume": 100, "video_volume": 0}
+                print(f"Music skipped: {str(e)[:200]}")
         try:
             mid = graph.publish(kind, url, caption, collaborators=collaborators, audio=audio, cover_url=cover_url)
         except RuntimeError as e:
