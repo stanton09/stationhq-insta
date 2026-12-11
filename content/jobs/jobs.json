@@ -1,6 +1,6 @@
 {
  "_how": "Weekly NJ Fire Jobs carousel (scripts/jobs.py). Only list openings confirmed open on an official department/town page. 'verified' = the date someone last confirmed it. Openings not re-verified in the last 8 days, or past their deadline, are left out automatically. deadline: 'rolling' or YYYY-MM-DD. type: 'per diem' or 'career'.",
- "updated": "2026-12-07",
+ "updated": "2026-12-11",
  "exam": {
   "title": "NJ Civil Service Firefighter Exam (NJFFE)",
   "lines": [
@@ -8,7 +8,7 @@
    "Written exam: fall/winter 2026-27, TBA"
   ],
   "source": "nj.gov/csc",
-  "verified": "2026-12-07"
+  "verified": "2026-12-11"
  },
  "jobs": [
   {
@@ -26,7 +26,7 @@
    "deadline": "rolling",
    "apply": "obfd3.com: Application for Employment (PrimePoint)",
    "source": "https://www.obfd3.com/help-wanted-in-south-river-nj-for-old-bridge-per-diem-firefighters",
-   "verified": "2026-12-07"
+   "verified": "2026-12-11"
   },
   {
    "id": "hopewell-fd1-perdiem",
@@ -43,7 +43,7 @@
    "deadline": "rolling",
    "apply": "Mail application + certs to Hiring Committee, Titusville",
    "source": "https://hopewelltwp.org/458/Employment-Opportunity",
-   "verified": "2026-12-07"
+   "verified": "2026-12-11"
   },
   {
    "id": "upperfreehold-perdiem",
@@ -60,7 +60,7 @@
    "deadline": "rolling",
    "apply": "Mail app + resume to Twp Administrator, 314 Rt 539, Cream Ridge",
    "source": "https://uftnj.com/employment-opportunities/",
-   "verified": "2026-12-07"
+   "verified": "2026-12-11"
   },
   {
    "id": "jackson-fd4-lateral",
@@ -77,7 +77,7 @@
    "deadline": "2027-01-14",
    "apply": "Cover letter + resume to cparker@jacksonfiredist4.org",
    "source": "https://www.nj.gov/csc/about/divisions/hris/postings/4136.pdf",
-   "verified": "2026-12-07"
+   "verified": "2026-12-11"
   }
  ]
 }
