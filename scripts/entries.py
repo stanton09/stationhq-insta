@@ -23,6 +23,20 @@ while True:
     if not after:
         break
 
+# replies under other comments count too (people often tag friends in a reply)
+for c in list(comments):
+    try:
+        rr = graph.call("GET", f"{c['id']}/replies", fields="id,text,username,timestamp", limit=50).get("data", [])
+        comments += rr
+    except Exception as e:
+        print(f"replies skipped for {c['id']}: {str(e)[:80]}")
+try:
+    info = graph.call("GET", mid, fields="comments_count")
+    print(f"Instagram says the post has {info.get('comments_count')} comments (including replies)")
+except Exception as e:
+    print(f"comments_count unavailable: {str(e)[:80]}")
+
+
 def ts(t): return t.replace("Z", "+0000")
 entrants, why_not = {}, {"late": 0, "under 2 tags": 0, "host": 0, "duplicate": 0}
 for c in sorted(comments, key=lambda c: c["timestamp"]):
