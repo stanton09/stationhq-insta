@@ -1,6 +1,6 @@
 {
  "_how": "Weekly PA Fire Jobs carousel (scripts/jobs.py, REGION=pa). Only list openings confirmed open on an official department/town/civil-service page. 'verified' = date last confirmed. Openings not re-verified within 8 days or past deadline are dropped automatically. deadline: 'rolling' or YYYY-MM-DD. type: 'per diem' or 'career'.",
- "updated": "2026-12-07",
+ "updated": "2026-12-14",
  "exam": null,
  "jobs": [
   {
@@ -17,25 +17,8 @@
    ],
    "deadline": "2026-12-30",
    "apply": "Application to City HR, 10 E. Church St (fee)",
-   "source": "https://www.bethlehem-pa.gov/careers/",
-   "verified": "2026-12-07"
-  },
-  {
-   "id": "millcreek-pt-ff",
-   "dept": "Millcreek Township Fire Department",
-   "town": "Millcreek Twp (Erie)",
-   "county": "Erie",
-   "type": "per diem",
-   "title": "Part-Time Firefighter",
-   "pay": "See posting",
-   "needs": [
-    "Part-time apps taken anytime",
-    "See township application packet"
-   ],
-   "deadline": "rolling",
-   "apply": "Email packet to hr@millcreektownship.com",
-   "source": "https://www.millcreektownship.com/DocumentCenter/View/4488/Firefighter-Application-Packet-04-09-2026",
-   "verified": "2026-12-07"
+   "source": "https://www.bethlehem-pa.gov/Careers",
+   "verified": "2026-12-14"
   },
   {
    "id": "lower-paxton-career-ff",
@@ -43,16 +26,16 @@
    "town": "Lower Paxton Township",
    "county": "Dauphin",
    "type": "career",
-   "title": "Career Firefighter",
-   "pay": "See posting",
+   "title": "Career Firefighter/EMT",
+   "pay": "$60,047/yr start",
    "needs": [
-    "See posting for requirements",
-    "Online application required"
+    "Pro Board FF II + PA EMT",
+    "Age 21+, PA driver's license"
    ],
    "deadline": "2027-01-04",
-   "apply": "Apply via link on lowerpaxton-pa.gov",
+   "apply": "Apply via FirefighterApp (link on twp site)",
    "source": "https://www.lowerpaxton-pa.gov/",
-   "verified": "2026-12-07"
+   "verified": "2026-12-14"
   }
  ]
 }

@@ -1,24 +1,58 @@
 {
  "_how": "Weekly DE/MD Fire Jobs carousel (scripts/jobs.py, REGION=demd). Only list openings confirmed open on an official department/government page. 'verified' = date last confirmed. Openings not re-verified within 8 days or past deadline are dropped automatically. deadline: 'rolling' or YYYY-MM-DD. type: 'per diem' or 'career'.",
- "updated": "2026-12-07",
+ "updated": "2026-12-14",
  "exam": null,
  "jobs": [
   {
-   "id": "delcity-pt-ff-emt",
-   "dept": "Delaware City Fire Co.",
-   "town": "Delaware City, DE",
+   "id": "hockessin-career-ff-emt",
+   "dept": "Hockessin Fire Company (Sta. 19)",
+   "town": "Hockessin, DE",
    "county": "New Castle",
-   "type": "per diem",
-   "title": "Part-Time Firefighter/EMT",
-   "pay": "$20.00/hr",
+   "type": "career",
+   "title": "Full-Time Firefighter/EMT",
+   "pay": "See posting",
    "needs": [
-    "Paid part-time shifts",
-    "No deadline listed"
+    "FF I & II (Pro Board) + NREMT",
+    "EVOC, ICS 100/200"
    ],
    "deadline": "rolling",
-   "apply": "Contact form on dcfc15.com/employment",
-   "source": "https://dcfc15.com/employment/",
-   "verified": "2026-12-07"
+   "apply": "Posting + application at hockessin19.com",
+   "source": "https://www.hockessin19.com/career-opportunities/",
+   "verified": "2026-12-14"
+  },
+  {
+   "id": "salisbury-ff-emt",
+   "dept": "Salisbury Fire Department",
+   "town": "Salisbury, MD",
+   "county": "Wicomico",
+   "type": "career",
+   "title": "Firefighter/EMT (FT or PT)",
+   "pay": "$45,429/yr + $5K sign-on",
+   "needs": [
+    "FF I, HazMat Ops, NREMT, EVOC",
+    "18+, HS diploma, driver's license"
+   ],
+   "deadline": "rolling",
+   "apply": "App + cover letter + resume: salisbury.md/apply",
+   "source": "https://salisbury.md/wp-content/uploads/2026/09/FF-EMT-updated-job-poster-2026.pdf",
+   "verified": "2026-12-14"
+  },
+  {
+   "id": "salisbury-ff-paramedic",
+   "dept": "Salisbury Fire Department",
+   "town": "Salisbury, MD",
+   "county": "Wicomico",
+   "type": "career",
+   "title": "Firefighter/Paramedic (FT or PT)",
+   "pay": "$51,971/yr + $10K sign-on",
+   "needs": [
+    "FF I, HazMat Ops, NR Paramedic",
+    "EVOC; written + agility tests"
+   ],
+   "deadline": "rolling",
+   "apply": "App + cover letter + resume: salisbury.md/apply",
+   "source": "https://salisbury.md/wp-content/uploads/2026/09/FF-Paramedic-updated-job-poster-2026.pdf",
+   "verified": "2026-12-14"
   }
  ]
 }

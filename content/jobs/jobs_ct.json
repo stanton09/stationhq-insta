@@ -1,6 +1,6 @@
 {
  "_how": "Weekly CT Fire Jobs carousel (scripts/jobs.py, REGION=ct). Only list openings confirmed open on an official department/town page. 'verified' = date last confirmed. Openings not re-verified within 8 days or past deadline are dropped automatically. deadline: 'rolling' or YYYY-MM-DD. type: 'per diem' or 'career'.",
- "updated": "2026-12-07",
+ "updated": "2026-12-14",
  "exam": null,
  "jobs": [
   {
@@ -15,9 +15,9 @@
     "CPAT + Fire Academy grad"
    ],
    "deadline": "rolling",
-   "apply": "Online via town Applitrack job board",
+   "apply": "Online via town Applitrack (Job ID 535)",
    "source": "https://www.applitrack.com/westhartford/OnlineApp/JobPostings/view.asp?all=1%3D&embed=1",
-   "verified": "2026-12-07"
+   "verified": "2026-12-14"
   },
   {
    "id": "hartford-firefighter",
@@ -33,23 +33,23 @@
    "deadline": "rolling",
    "apply": "City of Hartford GovernmentJobs page",
    "source": "https://www.hartfordct.gov/Government/Departments/Fire",
-   "verified": "2026-12-07"
+   "verified": "2026-12-14"
   },
   {
-   "id": "uconn-entry-firefighter",
-   "dept": "UConn Fire Department",
-   "town": "Storrs (Mansfield)",
+   "id": "easthartford-ff-paramedic",
+   "dept": "East Hartford Fire Department",
+   "town": "East Hartford",
    "type": "career",
-   "title": "Entry Level Firefighter",
-   "pay": "See posting",
+   "title": "Firefighter/Paramedic",
+   "pay": "$73,379-$84,653/yr",
    "needs": [
-    "CPAT card or Cooper test",
-    "Pass written exam"
+    "CT or NR Paramedic",
+    "CPAT within 1 yr of offer"
    ],
-   "deadline": "2026-12-14",
-   "apply": "Posting link on UCFD careers page",
-   "source": "https://fire.universitysafety.uconn.edu/fire/fire-careers/",
-   "verified": "2026-12-07"
+   "deadline": "rolling",
+   "apply": "governmentjobs.com/careers/easthartfordct",
+   "source": "https://www.governmentjobs.com/careers/easthartfordct/jobs/5087976/firefighter-paramedic",
+   "verified": "2026-12-14"
   }
  ]
 }

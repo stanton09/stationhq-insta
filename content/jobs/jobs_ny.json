@@ -1,7 +1,15 @@
 {
  "_how": "Weekly NY Fire Jobs carousel (scripts/jobs.py, REGION=ny). Only list openings confirmed open on an official department/town/civil-service page. 'verified' = date last confirmed. Openings not re-verified within 8 days or past deadline are dropped automatically. deadline: 'rolling' or YYYY-MM-DD. type: 'per diem' or 'career'.",
- "updated": "2026-12-07",
- "exam": null,
+ "updated": "2026-12-14",
+ "exam": {
+  "title": "Buffalo 2027 Firefighter Exam",
+  "lines": [
+   "Apply by May 15, 2027 ($0 fee, age 19+)",
+   "Written exam Sat. June 26, 2027"
+  ],
+  "source": "buffalony.gov",
+  "verified": "2026-12-14"
+ },
  "jobs": [
   {
    "id": "albany-ff-lateral",
@@ -12,30 +20,13 @@
    "title": "Firefighter (Lateral Transfer)",
    "pay": "$52,626 (EMT) / $55,517 (Medic)",
    "needs": [
-    "Current permanent NYS career FF",
+    "Serving NYS career FF + 229 cert",
     "NYS EMT or Paramedic"
    ],
-   "deadline": "2026-12-31",
+   "deadline": "rolling",
    "apply": "jobs.albanyny.gov (online application)",
-   "source": "https://jobs.albanyny.gov/jobopps",
-   "verified": "2026-12-07"
-  },
-  {
-   "id": "steuben-co-ff-1041",
-   "dept": "Steuben County Civil Service",
-   "town": "Steuben County",
-   "county": "Steuben",
-   "type": "career",
-   "title": "Firefighter (Open Competitive Exam)",
-   "pay": "See posting",
-   "needs": [
-    "Civil service exam application",
-    "See county posting for reqs"
-   ],
-   "deadline": "2026-12-16",
-   "apply": "Apply on steubencountyny.gov Jobs page",
-   "source": "https://steubencountyny.gov/Jobs.aspx",
-   "verified": "2026-12-07"
+   "source": "https://jobs.albanyny.gov/default/show_accountment/14029",
+   "verified": "2026-12-14"
   }
  ]
 }
