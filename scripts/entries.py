@@ -38,20 +38,23 @@ except Exception as e:
 
 
 def ts(t): return t.replace("Z", "+0000")
-entrants, why_not = {}, {"late": 0, "under 2 tags": 0, "host": 0, "duplicate": 0}
+entrants, why_not = {}, {"late": 0, "under 2 tags": 0, "host": 0}
+tagged = {}  # a person's tags add up across all their comments (one friend per comment counts too)
 for c in sorted(comments, key=lambda c: c["timestamp"]):
     u = (c.get("username") or "").lower()
     if u in HOSTS:
         why_not["host"] += 1; continue
     if ts(c["timestamp"]) > deadline:
         why_not["late"] += 1; continue
-    tags = {t.lower().rstrip(".") for t in TAG.findall(c.get("text") or "")} - HOSTS - {u}
-    if len(tags) < 2:
-        why_not["under 2 tags"] += 1; continue
-    if u in entrants:
-        why_not["duplicate"] += 1; continue
-    entrants[u] = {"user": c["username"], "comment": c["text"], "time": c["timestamp"]}
-
+    t = tagged.setdefault(u, {"user": c["username"], "tags": set(), "comments": [], "time": c["timestamp"]})
+    t["tags"] |= {x.lower().rstrip(".") for x in TAG.findall(c.get("text") or "")} - HOSTS - {u}
+    t["comments"].append(c.get("text") or "")
+for u, t in tagged.items():
+    if len(t["tags"]) >= 2:
+        entrants[u] = {"user": t["user"], "tags": sorted(t["tags"]), "comment": " | ".join(t["comments"]), "time": t["time"]}
+    else:
+        why_not["under 2 tags"] += 1
+        print(f"not eligible: @{t['user']} tagged {len(t['tags'])}: {' | '.join(t['comments'])[:120]}")
 out = {"media_id": mid, "deadline": deadline, "total_comments": len(comments),
        "eligible": len(entrants), "excluded": why_not, "entrants": list(entrants.values())}
 (ROOT / "state" / f"entries_{mid}.json").write_text(json.dumps(out, indent=1, ensure_ascii=False))
