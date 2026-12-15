@@ -1991,7 +1991,8 @@
       "source_seconds": 25,
       "start": 0,
       "asset": "firetrainingandconsultants_DerBldBCYkK.mp4",
-      "posted": false
+      "posted": true,
+      "story_only": true
     },
     "firetrainingandconsultants_DefFmf9CZrS": {
       "user": "firetrainingandconsultants",
@@ -2557,8 +2558,8 @@
     "garden_state_size_up": "2026-11-13"
   },
   "story": {
-    "date": "2026-12-09",
+    "date": "2026-12-15",
     "count": 1,
-    "last_page": "tall28guy"
+    "last_page": "firetrainingandconsultants"
   }
 }
