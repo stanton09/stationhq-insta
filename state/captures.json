@@ -2054,7 +2054,7 @@
       "source_seconds": 7,
       "start": 0,
       "asset": "eckert_335_DacySEqxNba.mp4",
-      "posted": false
+      "posted": true
     },
     "eckert_335_Dcmf0PPRjk7": {
       "user": "eckert_335",
@@ -2552,7 +2552,7 @@
       "posted": false
     }
   },
-  "last_day": "2026-12-14",
+  "last_day": "2026-12-15",
   "today_count": 1,
   "hold_until": {
     "garden_state_size_up": "2026-11-13"
