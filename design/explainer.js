@@ -1107,6 +1107,181 @@ show('cdoor',6900,16500,350,300,null);show('lock',7500,16500,300,300,'scale(.4)'
 show('floorl',10100,16500,300,300,null);show('bub',10500,13300,300,300,'scale(.6)');show('adult',10200,16500,400,300,null);show('c3',11500,13300,250,250,'scale(.4)');
 ${endJs(16500, LIT_T)}`);
 
+// ---------------- Smoke alarm age (USFA, NFPA) ----------------
+const AGE_T = 19500;
+const smallAlarm = (id, x, y) => `<g id=${id}><circle cx="${x}" cy="${y}" r="40" fill="#E0312B" opacity=".25"/><rect x="${x - 30}" y="${y - 10}" width="60" height="22" rx="10" fill="#E9ECF0"/><circle cx="${x}" cy="${y + 2}" r="6" fill="#E0312B"/></g>`;
+const alarmage = page(`
+<div class=hl id=h1>How old are your<br><em>smoke alarms?</em></div>
+<div class=hl id=h2>Check the date<br><em>on the back</em></div>
+<div class=hl id=h3><em>10 years old?</em><br>Replace it</div>
+<div class=hl id=h4>Every bedroom,<br><em>every level</em></div>
+<svg class=ill viewBox="0 0 1080 900">
+ <g id=wallroom>${ROOM}</g>
+ <g id=oldmove>
+  <g id=front><circle cx="540" cy="350" r="230" fill="#D9D2C0"/><circle cx="540" cy="350" r="196" fill="#E9E3D3"/>
+   ${[0, 1, 2, 3, 4, 5, 7, 8, 9, 10, 11].map(i => `<rect x="530" y="180" width="20" height="62" rx="10" fill="#A79F8C" style="transform-box:view-box;transform-origin:540px 350px;transform:rotate(${i * 30}deg)"/>`).join('')}
+   <circle cx="540" cy="350" r="70" fill="#D9D2C0"/><text x="540" y="367" text-anchor="middle" font-family="BC" font-weight="800" font-size="46" fill="#7E7766">TEST</text>
+   <circle id=led cx="540" cy="458" r="13" fill="#E0312B"/></g>
+  <g id=back><circle cx="540" cy="350" r="230" fill="#C9C2B0"/><circle cx="540" cy="350" r="200" fill="#DAD3C2"/>
+   <rect x="400" y="250" width="280" height="190" rx="14" fill="#fff"/>
+   <text x="540" y="310" text-anchor="middle" font-family="BC" font-weight="700" font-size="42" fill="#5A5246">DATE MADE</text>
+   <text x="540" y="402" text-anchor="middle" font-family="BC" font-weight="800" font-size="96" fill="#1F242C">2014</text>
+   <rect x="440" y="180" width="60" height="20" rx="10" fill="#A79F8C"/><rect x="580" y="180" width="60" height="20" rx="10" fill="#A79F8C"/></g>
+ </g>
+ <rect id=hilite x="384" y="234" width="312" height="222" rx="22" fill="none" stroke="#F2C230" stroke-width="12"/>
+ <text id=yrs x="540" y="680" text-anchor="middle" font-family="BC" font-weight="800" font-size="90" fill="#F2C230">12 YEARS OLD</text>
+ ${XM('x1', 540, 350, 150)}
+ <g id=newal><circle cx="540" cy="350" r="230" fill="#FFFFFF"/><circle cx="540" cy="350" r="196" fill="#EEF2F7"/>
+   ${[0, 1, 2, 3, 4, 5, 7, 8, 9, 10, 11].map(i => `<rect x="530" y="180" width="20" height="62" rx="10" fill="#9AA3AF" style="transform-box:view-box;transform-origin:540px 350px;transform:rotate(${i * 30}deg)"/>`).join('')}
+   <circle cx="540" cy="350" r="70" fill="#D3D8DF"/><text x="540" y="368" text-anchor="middle" font-family="BC" font-weight="800" font-size="50" fill="#1F242C">NEW</text>
+   <circle cx="540" cy="458" r="13" fill="#2EA05A"/></g>
+ ${CHK('c1', 760, 170)}${CHK('c2', 760, 170)}
+ <g id=house><rect x="0" y="0" width="1080" height="900" fill="#0F1622"/><rect x="0" y="830" width="1080" height="70" fill="#1E3A2A"/>
+  <polygon points="90,250 540,40 990,250" fill="#2B3E5A"/><rect x="150" y="250" width="780" height="580" fill="#1F242C" stroke="#C9CFD8" stroke-width="12"/>
+  <rect x="150" y="440" width="780" height="10" fill="#C9CFD8"/><rect x="150" y="640" width="780" height="10" fill="#C9CFD8"/>
+  <rect x="410" y="250" width="10" height="90" fill="#C9CFD8"/><rect x="660" y="250" width="10" height="90" fill="#C9CFD8"/>
+  <g fill="#5B7BA6"><rect x="180" y="395" width="190" height="45" rx="12"/><rect x="710" y="395" width="190" height="45" rx="12"/></g>
+  <rect x="186" y="380" width="54" height="22" rx="8" fill="#E9ECF0"/><rect x="840" y="380" width="54" height="22" rx="8" fill="#E9ECF0"/>
+  <rect x="190" y="570" width="230" height="70" rx="20" fill="#6F8FBA"/><rect x="700" y="550" width="190" height="90" fill="#3A3F48"/>
+  <rect x="750" y="720" width="120" height="110" rx="8" fill="#5C6470"/><rect x="190" y="750" width="130" height="80" fill="#5C4A40"/>
+  <g font-family="BC" font-weight="700" font-size="36" fill="#8FA0B5" text-anchor="middle"><text x="285" y="368">BEDROOM</text><text x="805" y="368">BEDROOM</text><text x="540" y="368">HALL</text><text x="555" y="590">LIVING</text><text x="540" y="790">BASEMENT</text></g></g>
+ ${smallAlarm('a1', 285, 274)}${smallAlarm('a2', 540, 274)}${smallAlarm('a3', 805, 274)}${smallAlarm('a4', 540, 470)}${smallAlarm('a5', 540, 670)}
+ ${CHK('c3', 930, 130)}
+</svg>
+<div class=fact id=fact><b>Smoke alarms cut the risk of dying in a home fire in half.</b><small>Source: National Fire Protection Association (NFPA)</small></div>
+${END}`, AGE_T, `
+show('h1',0,3000);show('h2',3000,6600);show('h3',6600,10000);show('h4',10000,13300);show('fact',13300,16500,300,300);
+document.getElementById('led').animate([{opacity:1},{opacity:.15},{opacity:1}],{duration:700,iterations:28});
+${moveJs('front', AGE_T, [[0, 'none'], [3200, 'none'], [3500, 'scaleX(.01)'], [AGE_T, 'scaleX(.01)']])}
+show('front',0,3500,0,20,null);show('back',3490,9000,20,300,null);
+${moveJs('back', AGE_T, [[0, 'scaleX(.01)'], [3500, 'scaleX(.01)'], [3800, 'none'], [AGE_T, 'none']])}
+show('hilite',4300,7600,250,200,'scale(1.3)');show('c1',5000,6600,250,250,'scale(.4)');
+show('yrs',6800,8400,300,250);show('x1',7300,8400,250,250,'scale(.4)');
+${moveJs('oldmove', AGE_T, [[0, 'none'], [8300, 'none'], [8800, 'translateY(700px) rotate(25deg)'], [AGE_T, 'translateY(700px) rotate(25deg)']])}
+show('newal',8700,10100,300,250,'scale(.6)');show('c2',9100,10000,250,200,'scale(.4)');
+show('house',10000,16500,350,300,null);
+show('a1',10500,16500,250,300,'scale(.3)');show('a2',10800,16500,250,300,'scale(.3)');show('a3',11100,16500,250,300,'scale(.3)');show('a4',11500,16500,250,300,'scale(.3)');show('a5',11900,16500,250,300,'scale(.3)');
+show('c3',12300,13300,250,250,'scale(.4)');
+${endJs(16500, AGE_T)}`);
+
+// ---------------- Holiday cooking: stay with the stove (CPSC) ----------------
+const COOK_T = 20500;
+const cooking = page(`
+<div class=hl id=h1>Big holiday meal<br><em>on the stove?</em></div>
+<div class=hl id=h2><em>Stay with it</em><br>while it cooks</div>
+<div class=hl id=h3>Move anything<br>that <em>can burn</em></div>
+<div class=hl id=h4>Grease fire?<br><em>Lid on, burner off</em></div>
+<svg class=ill viewBox="0 0 1080 900">${ROOM}
+ <rect x="0" y="380" width="330" height="320" fill="#3A3F48"/><rect x="0" y="360" width="340" height="26" fill="#5C6470"/>
+ <rect x="750" y="380" width="330" height="320" fill="#3A3F48"/><rect x="740" y="360" width="340" height="26" fill="#5C6470"/>
+ <rect x="30" y="420" width="130" height="250" rx="8" fill="#323740"/><rect x="180" y="420" width="130" height="250" rx="8" fill="#323740"/>
+ <rect x="770" y="420" width="130" height="250" rx="8" fill="#323740"/><rect x="920" y="420" width="130" height="250" rx="8" fill="#323740"/>
+ <rect x="340" y="320" width="400" height="380" rx="10" fill="#E9ECF0"/><rect x="330" y="320" width="420" height="22" rx="6" fill="#B8BDC6"/>
+ <rect x="370" y="370" width="340" height="24" rx="12" fill="#9AA3AF"/>
+ <rect x="385" y="420" width="310" height="220" rx="14" fill="#1A1A1A"/>
+ <g id=burn>${[425, 460, 495, 530].map(x => `<path d="M ${x} 320 c -10 -8 -8 -18 0 -24 c 8 6 10 16 0 24 z" fill="#5BA8FF"/>`).join('')}</g>
+ <g id=steam stroke="#C9CFD8" stroke-width="8" fill="none" stroke-linecap="round" opacity=".7"><path d="M 435 210 c -16 -26 16 -40 0 -66"/><path d="M 478 200 c -16 -26 16 -40 0 -66"/><path d="M 521 210 c -16 -26 16 -40 0 -66"/></g>
+ <g id=panfire><path d="M 420 245 c -40 -50 -20 -110 10 -150 c 10 40 30 40 34 10 c 8 -40 0 -60 20 -95 c 20 50 50 70 50 120 c 10 -10 14 -24 14 -40 c 26 50 20 110 -14 155 z" fill="#FF7A2F"/>
+  <path d="M 450 245 c -20 -40 0 -80 28 -115 c 26 40 50 70 26 115 z" fill="#F2C230"/></g>
+ <rect x="385" y="240" width="186" height="56" rx="16" fill="#4A505A"/><rect x="375" y="236" width="206" height="14" rx="7" fill="#6B7380"/>
+ <rect x="362" y="252" width="26" height="16" rx="8" fill="#2B2B2B"/><rect x="568" y="252" width="26" height="16" rx="8" fill="#2B2B2B"/>
+ <g id=lid><path d="M 378 236 C 390 190, 566 190, 578 236 z" fill="#C9CFD8"/><rect x="368" y="230" width="220" height="14" rx="7" fill="#E9ECF0"/><rect x="458" y="182" width="40" height="22" rx="8" fill="#2B2B2B"/></g>
+ <g id=stuff><path d="M 608 318 v -70 a 30 30 0 0 1 60 0 v 6 c 10 -16 30 -10 26 8 l -20 34 v 22 z" fill="#E0312B"/><rect x="604" y="300" width="74" height="18" rx="6" fill="#F2E7D0"/>
+  <rect x="692" y="200" width="46" height="118" rx="4" fill="#F2C230"/><rect x="692" y="226" width="46" height="40" fill="#fff"/><text x="715" y="256" text-anchor="middle" font-family="BC" font-weight="800" font-size="24" fill="#1F242C">MIX</text></g>
+ <g id=cook><rect x="168" y="520" width="46" height="180" rx="16" fill="#33465F"/><rect x="226" y="520" width="46" height="180" rx="16" fill="#33465F"/>
+  <rect x="152" y="275" width="136" height="270" rx="50" fill="#2EA05A"/><rect x="176" y="350" width="88" height="200" rx="16" fill="#F2E7D0"/>
+  <circle cx="220" cy="212" r="58" fill="#C68A64"/><path d="M 162 200 c 6 -70 110 -70 116 0 c -30 -22 -86 -22 -116 0 z" fill="#2B211B"/>
+  <path id=arm d="M 268 320 L 345 300" stroke="#2EA05A" stroke-width="34" stroke-linecap="round"/><circle cx="352" cy="298" r="18" fill="#C68A64"/></g>
+ ${XM('x1', 220, 330, 90)}${CHK('c1', 220, 90)}${CHK('c2', 900, 130)}
+ <g id=knob><circle cx="785" cy="130" r="110" fill="#0B0D10" stroke="#C9CFD8" stroke-width="10"/>
+  <text x="785" y="56" text-anchor="middle" font-family="BC" font-weight="800" font-size="40" fill="#2EA05A">OFF</text>
+  <text x="869" y="176" text-anchor="middle" font-family="BC" font-weight="800" font-size="30" fill="#E0312B">HI</text>
+  <g id=dial><circle cx="785" cy="130" r="54" fill="#C9CFD8"/><rect x="777" y="74" width="16" height="58" rx="8" fill="#E0312B"/></g></g>
+ ${CHK('c3', 960, 120)}
+</svg>
+<div class=fact id=fact><b>45% of home fires each year are cooking-related.</b><small>Source: U.S. Consumer Product Safety Commission</small></div>
+${END}`, COOK_T, `
+show('h1',0,3000);show('h2',3000,6600);show('h3',6600,10000);show('h4',10000,14300);show('fact',14300,17500,300,300);
+document.getElementById('burn').animate([{transform:'scaleY(1)'},{transform:'scaleY(1.2)'},{transform:'scaleY(1)'}],{duration:600,iterations:35});
+document.getElementById('burn').style.transformOrigin='center bottom';
+document.getElementById('steam').animate([{transform:'translateY(0)'},{transform:'translateY(-14px)'},{transform:'translateY(0)'}],{duration:900,iterations:24});
+show('steam',0,10300,0,300,null);show('burn',0,13400,0,300,null);
+${moveJs('cook', COOK_T, [[0, 'none'], [3200, 'none'], [3900, 'translateX(-390px)'], [4900, 'translateX(-390px)'], [5600, 'none'], [COOK_T, 'none']])}
+show('x1',3800,5000,250,250,'scale(.4)');show('c1',5700,6600,250,250,'scale(.4)');
+${moveJs('stuff', COOK_T, [[0, 'none'], [7300, 'none'], [8300, 'translate(290px,40px)'], [COOK_T, 'translate(290px,40px)']])}
+show('c2',8500,10000,250,250,'scale(.4)');
+show('panfire',10300,12300,300,250,null);
+document.getElementById('panfire').animate([{transform:'scale(1,1)'},{transform:'scale(1.05,1.1)'},{transform:'scale(.97,.94)'},{transform:'scale(1,1)'}],{duration:600,iterations:24});
+document.getElementById('panfire').style.transformOrigin='center bottom';
+show('lid',11100,17500,200,400,null);
+${moveJs('lid', COOK_T, [[0, 'translateX(-300px)'], [11300, 'translateX(-300px)'], [12100, 'none'], [COOK_T, 'none']])}
+show('knob',10200,17500,350,300,null);
+${moveJs('dial', COOK_T, [[0, 'rotate(120deg)'], [12600, 'rotate(120deg)'], [13200, 'none'], [COOK_T, 'none']])}
+document.getElementById('dial').style.transformOrigin='785px 130px';document.getElementById('dial').style.transformBox='view-box';
+show('c3',13300,14300,250,250,'scale(.4)');
+${endJs(17500, COOK_T)}`);
+
+// ---------------- Close the door before bed (USFA) ----------------
+const DOOR_T = 20500;
+const flames = (x, y, s) => `<g transform="translate(${x},${y}) scale(${s})" style="transform-box:view-box;transform-origin:0 0"><path d="M -60 0 c -50 -50 -30 -130 10 -190 c 12 50 34 50 38 10 c 8 -50 0 -70 24 -110 c 24 60 60 90 60 150 c 10 -12 16 -30 16 -46 c 30 60 24 130 -16 186 z" fill="#FF7A2F"/><path d="M -24 0 c -24 -50 0 -100 32 -140 c 32 50 60 90 32 140 z" fill="#F2C230"/></g>`;
+const closedoor = page(`
+<div class=hl id=h1>Christmas Eve.<br><em>Is the door shut?</em></div>
+<div class=hl id=h2>Close it <em>before</em><br>you go to sleep</div>
+<div class=hl id=h3>Getting out?<br><em>Close it behind you</em></div>
+<div class=hl id=h4>Can't get out?<br><em>Door shut, call 911</em></div>
+<svg class=ill viewBox="0 0 1080 900">
+ <g id=inside>${ROOM}
+  <rect x="0" y="0" width="530" height="696" fill="#232830"/>
+  <rect x="90" y="180" width="130" height="160" rx="6" fill="#5C4A40"/><rect x="104" y="194" width="102" height="132" fill="#7E9BB8"/><path d="M 104 326 l 40 -60 l 26 34 l 16 -20 l 20 46 z" fill="#2E5A44"/>
+  <path d="M 0 40 Q 132 110 265 40 Q 398 110 530 40" stroke="#2E6B47" stroke-width="10" fill="none"/>
+  ${[[60, 63], [132, 76], [205, 63], [325, 63], [398, 76], [470, 63]].map(([x, y], i) => `<circle cx="${x}" cy="${y + 8}" r="12" fill="${BULBC[i % 4]}"/>`).join('')}
+  <g id=hallfire><g id=hallflick>${flames(130, 700, .95)}${flames(300, 700, 1.25)}${flames(440, 700, .8)}</g></g>
+  <g id=hallsmoke fill="#6B7380">${[[40, 40, 80], [150, 60, 90], [270, 40, 95], [390, 65, 90], [480, 30, 48], [90, 130, 60], [230, 150, 66], [360, 150, 62], [470, 110, 54]].map(([x, y, r]) => `<circle cx="${x}" cy="${y}" r="${r}" opacity=".7"/>`).join('')}</g>
+  <rect x="530" y="0" width="28" height="396" fill="#C9CFD8"/><rect x="524" y="390" width="40" height="14" fill="#8B7355"/>
+  <rect x="820" y="90" width="190" height="210" rx="8" fill="#0E1826" stroke="#5C6470" stroke-width="10"/><circle cx="930" cy="170" r="38" fill="#F2E7B8"/><circle cx="948" cy="158" r="33" fill="#0E1826"/>
+  ${[[850, 130], [870, 230], [980, 250], [920, 260], [985, 130]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="5" fill="#E6EEF5"/>`).join('')}
+  <polygon id=dopen points="556,404 650,436 650,740 556,700" fill="#8B6A48" stroke="#5C4632" stroke-width="5"/>
+  <g id=dshut><rect x="530" y="404" width="28" height="294" fill="#A47C54"/><rect x="556" y="556" width="16" height="12" rx="5" fill="#F2C230"/><rect x="516" y="556" width="16" height="12" rx="5" fill="#F2C230"/></g>
+  <rect x="1030" y="480" width="26" height="220" rx="8" fill="#6B5A48"/><rect x="740" y="610" width="300" height="60" rx="14" fill="#E9ECF0"/><rect x="734" y="650" width="300" height="34" fill="#6B5A48"/><rect x="746" y="684" width="20" height="16" fill="#54463A"/><rect x="1000" y="684" width="20" height="16" fill="#54463A"/>
+  <rect x="940" y="580" width="90" height="36" rx="16" fill="#fff"/>
+  <g id=sleeper><circle cx="968" cy="562" r="36" fill="#E0B48A"/><path d="M 966 526 a 36 36 0 0 1 38 36 l -18 0 c 0 -16 -10 -24 -20 -36 z" fill="#5C3D24"/><path d="M 742 640 c 0 -80 120 -70 200 -60 l 0 60 z" fill="#B5443B"/></g>
+  <path id=flat d="M 742 640 c 0 -30 120 -34 200 -24 l 0 24 z" fill="#B5443B"/>
+  <g id=zs font-family="BC" font-weight="800" fill="#F2E7B8"><text x="900" y="500" font-size="60">Z</text><text x="940" y="440" font-size="44">Z</text></g>
+  <g id=stander><rect x="640" y="590" width="30" height="110" rx="12" fill="#33465F"/><rect x="678" y="590" width="30" height="110" rx="12" fill="#33465F"/><rect x="628" y="440" width="92" height="170" rx="36" fill="#5BA8FF"/><circle cx="674" cy="392" r="42" fill="#E0B48A"/><path d="M 632 384 c 6 -50 78 -50 84 0 c -22 -16 -62 -16 -84 0 z" fill="#5C3D24"/></g>
+ </g>
+ <g id=phone><rect x="600" y="60" width="180" height="270" rx="28" fill="#1F242C" stroke="#C9CFD8" stroke-width="8"/><rect x="620" y="96" width="140" height="176" rx="10" fill="#0B0D10"/><text x="690" y="212" text-anchor="middle" font-family="BC" font-weight="800" font-size="80" fill="#fff">911</text><circle cx="690" cy="300" r="13" fill="#2EA05A"/></g>
+ <g id=outside><rect x="0" y="0" width="1080" height="900" fill="#0F1622"/>
+  ${[[60, 60], [250, 40], [160, 200], [1010, 70], [340, 130], [90, 340]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="5" fill="#E6EEF5"/>`).join('')}
+  <rect x="0" y="700" width="1080" height="200" fill="#DCE4EE"/>
+  <polygon points="390,300 710,90 1030,300" fill="#1E2C40"/><path d="M 390 300 L 710 90 L 1030 300" stroke="#E6EEF5" stroke-width="18" fill="none" stroke-linejoin="round"/>
+  <rect x="430" y="300" width="560" height="400" fill="#2B3E5A"/>
+  <rect x="770" y="400" width="160" height="140" rx="6" fill="#FF7A2F"/><g id=winfire>${flames(850, 540, .42)}</g><path d="M 850 400 v 140 M 770 470 h 160" stroke="#E6EEF5" stroke-width="8"/><rect x="770" y="400" width="160" height="140" rx="6" fill="none" stroke="#E6EEF5" stroke-width="10"/>
+  <rect x="500" y="430" width="170" height="270" fill="#FF9A3C"/><g id=dsmoke fill="#6B7380">${[[540, 460, 40], [600, 450, 46], [640, 480, 34], [560, 400, 36], [620, 380, 44], [590, 320, 38]].map(([x, y, r]) => `<circle cx="${x}" cy="${y}" r="${r}" opacity=".75"/>`).join('')}</g>
+  <g id=odoor><rect x="500" y="430" width="170" height="270" fill="#A8322A"/><rect x="525" y="455" width="120" height="90" rx="6" fill="#8A2822"/><rect x="525" y="570" width="120" height="100" rx="6" fill="#8A2822"/><circle cx="522" cy="560" r="10" fill="#F2C230"/></g>
+  <rect x="492" y="422" width="186" height="280" fill="none" stroke="#E6EEF5" stroke-width="12"/>
+  <g id=runner><rect x="550" y="620" width="30" height="130" rx="12" fill="#33465F"/><rect x="592" y="620" width="30" height="130" rx="12" fill="#33465F"/><rect x="538" y="480" width="96" height="170" rx="38" fill="#5BA8FF"/><circle cx="586" cy="430" r="44" fill="#E0B48A"/><path d="M 542 422 c 6 -54 82 -54 88 0 c -22 -16 -66 -16 -88 0 z" fill="#5C3D24"/></g></g>
+ ${CHK('c1', 640, 330)}${CHK('c2', 585, 350)}${CHK('c3', 800, 70)}
+</svg>
+<div class=fact id=fact><b>A closed door may slow the spread of smoke, heat and fire.</b><small>Source: U.S. Fire Administration</small></div>
+${END}`, DOOR_T, `
+show('h1',0,3000);show('h2',3000,6800);show('h3',6800,10400);show('h4',10400,14300);show('fact',14300,17500,300,300);
+show('dopen',0,3800,0,200,null);show('dshut',3700,17500,150,300,null);show('c1',4100,6800,250,250,'scale(.4)');
+show('hallfire',4800,17500,500,300,null);show('hallsmoke',5000,17500,700,300,null);
+document.getElementById('hallflick').animate([{transform:'scale(1,1)'},{transform:'scale(1.02,1.1)'},{transform:'scale(.99,.95)'},{transform:'scale(1,1)'}],{duration:700,iterations:30});
+document.getElementById('hallflick').style.transformOrigin='center bottom';
+document.getElementById('hallsmoke').animate([{transform:'translateY(0)'},{transform:'translateY(-14px)'},{transform:'translateY(0)'}],{duration:1600,iterations:13});
+document.getElementById('zs').animate([{transform:'translateY(0)'},{transform:'translateY(-14px)'},{transform:'translateY(0)'}],{duration:1600,iterations:13});
+show('zs',0,6800,0,300,null);show('sleeper',0,7300,0,50,null);show('flat',7300,17500,50,300,null);show('stander',7300,17500,50,300,null);
+show('outside',6800,10600,300,300,null);
+document.getElementById('winfire').animate([{transform:'scale(1,1)'},{transform:'scale(1.05,1.12)'},{transform:'scale(1,1)'}],{duration:600,iterations:34});
+document.getElementById('winfire').style.transformOrigin='center bottom';
+${moveJs('runner', DOOR_T, [[0, 'none'], [7200, 'none'], [8300, 'translateX(-340px)'], [DOOR_T, 'translateX(-340px)']])}
+${moveJs('odoor', DOOR_T, [[0, 'scaleX(.12)'], [8300, 'scaleX(.12)'], [8900, 'none'], [DOOR_T, 'none']])}
+document.getElementById('odoor').style.transformOrigin='right center';
+show('dsmoke',0,8900,0,300,null);show('c2',9100,10400,250,250,'scale(.4)');
+show('phone',11000,17500,300,300,'translateY(40px)');show('c3',11700,14300,250,250,'scale(.4)');
+${endJs(17500, DOOR_T)}`);
+
 const EXPLAINERS = {
   heaters: { html: heater, secs: HEATER_T / 1000, sounds: [3.2, 4.6, 5.2, 7.0, 7.5, 9.8, 10.4, 12.6, 15.8, 18.8],
     caption: `Space heater season. 🔥\n\nGive it 3 feet on every side, plug it straight into the wall (never a power strip or extension cord), and turn it off when you leave the room or go to bed.\n\nPortable heaters cause just 3% of home heating fires, but 41% of the deadly ones (U.S. Fire Administration).\n\nShare this with your community. Departments, feel free to repost to your story.\n\n#firesafety #spaceheater #winterfiresafety #fireprevention #firedepartment #stationhq` },
@@ -1154,6 +1329,12 @@ const EXPLAINERS = {
     caption: `Putting lights up outside? 💡\n\nCheck the label to make sure they're certified for outdoor use, stick with lights tested by a recognized lab like UL or ETL, and plug them into a GFCI-protected outlet or a portable GFCI. Using an extension cord? Make sure it's rated for the job.\n\nTurn off all holiday lights when you go to bed or leave the house. They could short out and start a fire (U.S. Consumer Product Safety Commission).\n\nShare this with your community. Departments, feel free to repost to your story.\n\n#holidaylights #christmaslights #holidayfiresafety #firesafety #firedepartment #stationhq` },
   lighters: { html: lighters, secs: LIT_T / 1000, sounds: [1.4, 3.0, 4.7, 6.6, 7.5, 8.2, 10.0, 10.5, 11.5, 13.3, 16.5],
     caption: `Kids are home for winter break, and there are candles all over the house. 🕯️\n\nKeep matches and lighters up high in a locked cabinet where kids can't reach them. And teach them the rule: never touch matches, lighters or candles. If you find one, tell an adult.\n\nNever play with lighters or matches when you're with your kids. They may try to do the same (U.S. Fire Administration).\n\nShare this with your community. Departments, feel free to repost to your story.\n\n#kidsfiresafety #winterbreak #holidayfiresafety #firesafety #firedepartment #stationhq` },
+  alarmage: { html: alarmage, secs: AGE_T / 1000, sounds: [3.0, 3.6, 4.3, 5.0, 6.6, 7.3, 8.7, 9.1, 10.0, 10.5, 10.8, 11.1, 11.5, 11.9, 12.3, 13.3, 16.5],
+    caption: `Got family sleeping over for the holidays? Take one smoke alarm down and flip it over. 🚨\n\nThe date it was made is on the back. If it's 10 years past that date, replace the whole alarm. Put them inside and outside every bedroom and on every level of the home, and test them monthly (U.S. Fire Administration).\n\nSmoke alarms cut the risk of dying in a home fire in half (NFPA).\n\nShare this with your community. Departments, feel free to repost to your story.\n\n#smokealarm #smokealarms #holidayfiresafety #firesafety #firedepartment #stationhq` },
+  cooking: { html: cooking, secs: COOK_T / 1000, sounds: [3.0, 3.8, 5.7, 6.6, 8.5, 10.0, 10.4, 12.1, 13.3, 14.3, 17.5],
+    caption: `Big holiday meal coming up? Stay with the stove. 🍳\n\nNever leave cooking food unattended. Keep oven mitts, wooden utensils and food packaging away from the stovetop. If a grease fire starts, slide a lid over the pan and turn off the burner. Never use water.\n\n45% of home fires each year are cooking-related (U.S. Consumer Product Safety Commission).\n\nShare this with your community. Departments, feel free to repost to your story.\n\n#cookingsafety #kitchensafety #holidayfiresafety #firesafety #firedepartment #stationhq` },
+  closedoor: { html: closedoor, secs: DOOR_T / 1000, sounds: [3.0, 3.8, 4.1, 6.8, 8.9, 9.1, 10.4, 11.0, 11.7, 14.3, 17.5],
+    caption: `Kids finally asleep on Christmas Eve? Do one more thing before you turn in. 🚪\n\nClose the bedroom doors. If there's ever a fire, close the door behind you on the way out. If you can't get out, get behind a closed door and call 911.\n\nA closed door may slow the spread of smoke, heat and fire (U.S. Fire Administration).\n\nShare this with your community. Departments, feel free to repost to your story.\n\n#closebeforeyoudoze #christmaseve #holidayfiresafety #firesafety #firedepartment #stationhq` },
 };
 
 function soundTrack(file, secs, times) {
