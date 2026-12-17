@@ -8,6 +8,13 @@ import graph
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 mid = (sys.argv[1] if len(sys.argv) > 1 else os.environ.get("PAYLOAD", "")).strip()
 deadline = sys.argv[2] if len(sys.argv) > 2 else "2026-12-14T04:59:59+0000"  # Dec 13 11:59:59 PM ET
+if mid.startswith("search:"):  # find a post id: "search:<word in caption>"
+    word = mid.split(":", 1)[1].lower()
+    r = graph.call("GET", f"{graph.ig_id()}/media", fields="id,caption,timestamp,permalink,comments_count", limit=100)
+    for m in r.get("data", []):
+        if word in (m.get("caption") or "").lower():
+            print(f"MATCH {m['id']} {m['timestamp'][:10]} comments={m.get('comments_count')} {m.get('permalink')} :: {(m.get('caption') or '')[:80]!r}")
+    sys.exit(0)
 me = json.loads((ROOT / "state" / "ig_account.json").read_text())["username"].lower()
 HOSTS = {me, "xsense.global"}
 TAG = re.compile(r"@([A-Za-z0-9._]+)")
