@@ -25,8 +25,15 @@ if mid.startswith("search:"):  # find a post id: "search:<word in caption>"
         if word in (m.get("caption") or "").lower():
             print(f"MATCH {m['id']} {m['timestamp'][:10]} comments={m.get('comments_count')} {m.get('permalink')} :: {(m.get('caption') or '')[:80]!r}")
     sys.exit(0)
+# payload can be "media_id|deadline|min_tags|partner" (defaults: X-SENSE giveaway rules)
+parts = mid.split("|")
+mid = parts[0]
+MIN_TAGS = int(parts[2]) if len(parts) > 2 and parts[2] else 2
+PARTNER = parts[3].lstrip("@").lower() if len(parts) > 3 and parts[3] else "xsense.global"
+if len(parts) > 1 and parts[1]:
+    deadline = parts[1]
 me = json.loads((ROOT / "state" / "ig_account.json").read_text())["username"].lower()
-HOSTS = {me, "xsense.global"}
+HOSTS = {me, PARTNER}
 TAG = re.compile(r"@([A-Za-z0-9._]+)")
 
 comments, after = [], None
@@ -67,7 +74,7 @@ for c in sorted(comments, key=lambda c: c["timestamp"]):
     t["tags"] |= {x.lower().rstrip(".") for x in TAG.findall(c.get("text") or "")} - HOSTS - {u}
     t["comments"].append(c.get("text") or "")
 for u, t in tagged.items():
-    if len(t["tags"]) >= 2:
+    if len(t["tags"]) >= MIN_TAGS:
         entrants[u] = {"user": t["user"], "tags": sorted(t["tags"]), "comment": " | ".join(t["comments"]), "time": t["time"]}
     else:
         why_not["under 2 tags"] += 1
