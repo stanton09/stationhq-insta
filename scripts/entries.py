@@ -10,8 +10,18 @@ mid = (sys.argv[1] if len(sys.argv) > 1 else os.environ.get("PAYLOAD", "")).stri
 deadline = sys.argv[2] if len(sys.argv) > 2 else "2026-12-14T04:59:59+0000"  # Dec 13 11:59:59 PM ET
 if mid.startswith("search:"):  # find a post id: "search:<word in caption>"
     word = mid.split(":", 1)[1].lower()
-    r = graph.call("GET", f"{graph.ig_id()}/media", fields="id,caption,timestamp,permalink,comments_count", limit=100)
-    for m in r.get("data", []):
+    allm, after = [], None
+    for _ in range(10):
+        kw = dict(fields="id,caption,timestamp,permalink,comments_count", limit=100)
+        if after:
+            kw["after"] = after
+        r = graph.call("GET", f"{graph.ig_id()}/media", **kw)
+        allm += r.get("data", [])
+        after = (r.get("paging") or {}).get("cursors", {}).get("after") if (r.get("paging") or {}).get("next") else None
+        if not after:
+            break
+    print(f"searched {len(allm)} posts")
+    for m in allm:
         if word in (m.get("caption") or "").lower():
             print(f"MATCH {m['id']} {m['timestamp'][:10]} comments={m.get('comments_count')} {m.get('permalink')} :: {(m.get('caption') or '')[:80]!r}")
     sys.exit(0)
