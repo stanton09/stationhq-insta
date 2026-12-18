@@ -2260,7 +2260,7 @@
       "source_seconds": 15,
       "start": 0,
       "asset": "firetrainingandconsultants_DbwDPjkCp9W.mp4",
-      "posted": false
+      "posted": true
     },
     "firetrainingandconsultants_DZC0Aq6CKwt": {
       "user": "firetrainingandconsultants",
@@ -2553,7 +2553,7 @@
       "posted": false
     }
   },
-  "last_day": "2026-12-16",
+  "last_day": "2026-12-18",
   "today_count": 1,
   "hold_until": {
     "garden_state_size_up": "2026-11-13"
