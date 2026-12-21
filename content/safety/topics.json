@@ -375,5 +375,172 @@
   "head": "Sparklers burn over 2,000 degrees.",
   "cap": "New Year's Eve tomorrow. The sparklers come out.\n\nThey burn at more than 2,000 degrees, per CPSC. Keep them away from kids, keep a bucket of water close and drop the used ones in it.\n\nBe safe out there.",
   "photo_id": "image:2346233"
+ },
+ {
+  "day": "2027-01-01",
+  "slug": "drill",
+  "q": [
+   "fire drill family",
+   "fire prevention week family firefighters",
+   "firefighter teaching children fire safety",
+   "fire evacuation drill meeting point"
+  ],
+  "head": "New year. Run one fire drill at home.",
+  "cap": "Happy New Year from the firehouse.\n\nBefore everybody goes back to work and school, walk it once. Two ways out of every room, one meeting place outside, and call 911 from there.\n\nYou may have less than 2 minutes to get out of a house fire (USFA). Practice it twice a year.",
+  "pick": true
+ },
+ {
+  "day": "2027-01-04",
+  "slug": "outlets",
+  "q": [
+   "electrical outlet",
+   "power strip overloaded",
+   "electrical fire safety",
+   "electrical safety inspection outlet"
+  ],
+  "head": "One heater. One outlet.",
+  "cap": "Cold week, everything's plugged in.\n\nOnly plug one heat-producing appliance into an outlet at a time. Space heater, coffee maker, microwave, they all count. Fridges, washers and dryers go straight into the wall (USFA).\n\nCracked or loose cord? Don't tape it. Replace it.",
+  "pick": true
+ },
+ {
+  "day": "2027-01-06",
+  "slug": "snowblower",
+  "q": [
+   "snow blower",
+   "snowblower",
+   "snow removal sidewalk"
+  ],
+  "head": "Snowblower jammed? Shut it off first.",
+  "cap": "We get called for this one every winter.\n\nStop the engine, then use a long stick to clear it. Never your hands. CPSC has reports of people losing fingers this way.\n\nFuel it up outside before you start, never while it's hot or running, and never run it in the garage.",
+  "pick": true
+ },
+ {
+  "day": "2027-01-08",
+  "slug": "cosymptoms",
+  "q": [
+   "carbon monoxide detector",
+   "carbon monoxide",
+   "carbon monoxide firefighters",
+   "gas meter firefighter"
+  ],
+  "head": "Feels like the flu? Could be CO.",
+  "cap": "Headache, dizzy, sick to your stomach, but no fever. That can be carbon monoxide, not the flu (CPSC).\n\nIf the CO alarm goes off or more than one person feels sick at home, get everybody outside to fresh air and call 911 from there.\n\nDon't open the windows and wait it out. Let us come check it.",
+  "pick": true
+ },
+ {
+  "day": "2027-01-11",
+  "slug": "ice",
+  "q": [
+   "ice rescue training",
+   "ice rescue",
+   "cold water ice rescue firefighters"
+  ],
+  "head": "No ice is 100% safe.",
+  "cap": "Ponds are starting to look solid. Looks don't count.\n\nStay off anything under 4 inches of new, clear ice, and even then it's never 100% safe (Minnesota DNR).\n\nSomebody goes through? Don't go out after them. Call 911, talk to them, and reach or throw something from shore.",
+  "pick": true
+ },
+ {
+  "day": "2027-01-13",
+  "slug": "woodstove",
+  "q": [
+   "wood stove",
+   "wood burning stove",
+   "firewood",
+   "splitting firewood"
+  ],
+  "head": "Wood stoves burn wood. Not trash.",
+  "cap": "Running the wood stove this month?\n\nBurn only wood or wood pellets. No paper, no trash, no liquid fuel. Keep anything that can burn 3 feet away, and put the fire out before you go to bed or leave the house (USFA).\n\nHalf of home heating fires happen in December, January and February.",
+  "pick": true
+ },
+ {
+  "day": "2027-01-15",
+  "slug": "pipes",
+  "q": [
+   "frozen pipes",
+   "frozen pipe",
+   "burst pipe",
+   "plumber pipe repair"
+  ],
+  "head": "Frozen pipe? Put the torch down.",
+  "cap": "A torch on a frozen pipe can light the wall behind it, and you won't see it until it's moving.\n\nOpen the faucet and warm the pipe slowly with a hair dryer or warm room air. Never a torch or any open flame.\n\nKnow where your water shutoff is before you need it.",
+  "pick": true
+ },
+ {
+  "day": "2027-01-18",
+  "slug": "ovenheat",
+  "q": [
+   "gas stove burner",
+   "kitchen stove",
+   "oven kitchen",
+   "gas range"
+  ],
+  "head": "The oven is not a heater.",
+  "cap": "Heat went out? Don't turn the oven on to warm up the house.\n\nNever heat your home with a gas range or oven. It can fill the place with carbon monoxide (CPSC). Same goes for a charcoal grill inside.\n\nNo heat and no safe way to warm up? Call your town and ask about a warming center.",
+  "pick": true
+ },
+ {
+  "day": "2027-01-20",
+  "slug": "snowexits",
+  "q": [
+   "shoveling snow door",
+   "shoveling snow",
+   "snow shovel",
+   "snow covered building entrance"
+  ],
+  "head": "Shovel the back door too.",
+  "cap": "Everybody digs out the front steps and the car. Then they quit.\n\nYou need two ways out of the house, and a door that's snowed shut isn't one of them. Clear the back door, the deck stairs and any ground floor window you'd use to get out.\n\nYou may have less than 2 minutes to get out in a fire (USFA).",
+  "pick": true
+ },
+ {
+  "day": "2027-01-22",
+  "slug": "scald",
+  "q": [
+   "water heater",
+   "hot water heater",
+   "hot water tap",
+   "boiler water heater inspection"
+  ],
+  "head": "Set the water heater to 120.",
+  "cap": "Not every burn we see comes from a fire.\n\nAt 150 degrees, tap water can give an adult a third-degree burn in about 2 seconds. Little kids and older folks get hurt the most (CPSC).\n\nTurn the water heater down to 120 and check the water with your hand before the kids get in the tub.",
+  "pick": true
+ },
+ {
+  "day": "2027-01-25",
+  "slug": "oxygen",
+  "q": [
+   "oxygen tank patient",
+   "medical oxygen",
+   "home oxygen",
+   "oxygen cylinder medical"
+  ],
+  "head": "Oxygen in the house? No smoking.",
+  "cap": "Somebody at home on oxygen? No smoking and no candles anywhere near it, even when it's turned off.\n\nOxygen soaks into clothes, hair and bedding, and they light up a lot easier (USFA). Fires burn hotter and faster around it.\n\nThere's no safe way to smoke while it's in use.",
+  "pick": true
+ },
+ {
+  "day": "2027-01-27",
+  "slug": "hearing",
+  "q": [
+   "smoke detector",
+   "smoke alarm installation",
+   "firefighter smoke alarm",
+   "smoke alarm"
+  ],
+  "head": "Would they hear the smoke alarm?",
+  "cap": "Mom takes her hearing aids out at night. Would she wake up?\n\nThey make smoke alarms with a strobe light and a shaker that goes under the pillow or bed. There are low-pitched ones too, for people who are hard of hearing (USFA).\n\nHalf of home fire deaths happen at night. Go check on your folks.",
+  "pick": true
+ },
+ {
+  "day": "2027-01-29",
+  "slug": "housenumber",
+  "q": [
+   "fire truck responding night",
+   "fire engine residential street",
+   "fire truck neighborhood",
+   "fire engine snow"
+  ],
+  "head": "Can we find your house at night?",
+  "cap": "Go stand in the street tonight and look at your house. Can you read the number?\n\nIf it's behind a bush, buried in snow or the same color as the siding, we're out there looking for it. Big numbers, light on them, both sides of the mailbox.\n\nA small flame can turn into a major fire in under 30 seconds (USFA). Don't make us hunt.",
+  "pick": true
  }
 ]
