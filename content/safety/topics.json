@@ -443,27 +443,32 @@
   "day": "2027-01-13",
   "slug": "woodstove",
   "q": [
-   "wood stove",
-   "wood burning stove",
-   "firewood",
-   "splitting firewood"
+   "chopping wood",
+   "fireplace fire",
+   "log pile",
+   "cutting firewood chainsaw",
+   "campfire logs wood stack"
   ],
   "head": "Wood stoves burn wood. Not trash.",
   "cap": "Running the wood stove this month?\n\nBurn only wood or wood pellets. No paper, no trash, no liquid fuel. Keep anything that can burn 3 feet away, and put the fire out before you go to bed or leave the house (USFA).\n\nHalf of home heating fires happen in December, January and February.",
-  "photo_id": "image:2667782"
+  "photo_id": "image:2665885",
+  "rebuild": true,
+  "pick": true
  },
  {
   "day": "2027-01-15",
   "slug": "pipes",
   "q": [
-   "frozen pipes",
-   "frozen pipe",
-   "burst pipe",
-   "plumber pipe repair"
+   "plumber pipes",
+   "frozen water pipe thaw",
+   "icicles building",
+   "leaking pipe"
   ],
   "head": "Frozen pipe? Put the torch down.",
   "cap": "A torch on a frozen pipe can light the wall behind it, and you won't see it until it's moving.\n\nOpen the faucet and warm the pipe slowly with a hair dryer or warm room air. Never a torch or any open flame.\n\nKnow where your water shutoff is before you need it.",
-  "photo_id": "image:1267024"
+  "photo_id": "image:9949395",
+  "rebuild": true,
+  "pick": true
  },
  {
   "day": "2027-01-18",
@@ -482,14 +487,15 @@
   "day": "2027-01-20",
   "slug": "snowexits",
   "q": [
-   "shoveling snow door",
-   "shoveling snow",
-   "snow shovel",
-   "snow covered building entrance"
+   "shoveling sidewalk snow",
+   "shoveling snow steps",
+   "snow shovel driveway"
   ],
   "head": "Shovel the back door too.",
   "cap": "Everybody digs out the front steps and the car. Then they quit.\n\nYou need two ways out of the house, and a door that's snowed shut isn't one of them. Clear the back door, the deck stairs and any ground floor window you'd use to get out.\n\nYou may have less than 2 minutes to get out in a fire (USFA).",
-  "photo_id": "image:7678441"
+  "photo_id": "image:9492956",
+  "rebuild": true,
+  "pick": true
  },
  {
   "day": "2027-01-22",
@@ -521,26 +527,29 @@
   "day": "2027-01-27",
   "slug": "hearing",
   "q": [
-   "smoke detector",
-   "smoke alarm installation",
-   "firefighter smoke alarm",
-   "smoke alarm"
+   "testing smoke alarm",
+   "smoke detector home ceiling",
+   "installing smoke detectors homes"
   ],
   "head": "Would they hear the smoke alarm?",
   "cap": "Mom takes her hearing aids out at night. Would she wake up?\n\nThey make smoke alarms with a strobe light and a shaker that goes under the pillow or bed. There are low-pitched ones too, for people who are hard of hearing (USFA).\n\nHalf of home fire deaths happen at night. Go check on your folks.",
-  "photo_id": "image:8682410"
+  "photo_id": "image:1647205",
+  "rebuild": true,
+  "pick": true
  },
  {
   "day": "2027-01-29",
   "slug": "housenumber",
   "q": [
-   "fire truck responding night",
-   "fire engine residential street",
-   "fire truck neighborhood",
-   "fire engine snow"
+   "fire truck lights night",
+   "fire trucks emergency lights dark",
+   "fire engine night",
+   "fire truck house"
   ],
   "head": "Can we find your house at night?",
   "cap": "Go stand in the street tonight and look at your house. Can you read the number?\n\nIf it's behind a bush, buried in snow or the same color as the siding, we're out there looking for it. Big numbers, light on them, both sides of the mailbox.\n\nA small flame can turn into a major fire in under 30 seconds (USFA). Don't make us hunt.",
-  "photo_id": "image:6609152"
+  "photo_id": "image:7462029",
+  "rebuild": true,
+  "pick": true
  }
 ]
