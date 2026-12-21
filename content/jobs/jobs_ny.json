@@ -1,6 +1,6 @@
 {
  "_how": "Weekly NY Fire Jobs carousel (scripts/jobs.py, REGION=ny). Only list openings confirmed open on an official department/town/civil-service page. 'verified' = date last confirmed. Openings not re-verified within 8 days or past deadline are dropped automatically. deadline: 'rolling' or YYYY-MM-DD. type: 'per diem' or 'career'.",
- "updated": "2026-12-14",
+ "updated": "2026-12-21",
  "exam": {
   "title": "Buffalo 2027 Firefighter Exam",
   "lines": [
@@ -8,7 +8,7 @@
    "Written exam Sat. June 26, 2027"
   ],
   "source": "buffalony.gov",
-  "verified": "2026-12-14"
+  "verified": "2026-12-21"
  },
  "jobs": [
   {
@@ -23,10 +23,27 @@
     "Serving NYS career FF + 229 cert",
     "NYS EMT or Paramedic"
    ],
-   "deadline": "rolling",
+   "deadline": "2026-12-31",
    "apply": "jobs.albanyny.gov (online application)",
    "source": "https://jobs.albanyny.gov/default/show_accountment/14029",
-   "verified": "2026-12-14"
+   "verified": "2026-12-21"
+  },
+  {
+   "id": "irondequoit-ff-emt-lateral",
+   "dept": "Irondequoit Fire District",
+   "town": "Irondequoit",
+   "county": "Monroe",
+   "type": "career",
+   "title": "Firefighter/EMT (Lateral Transfer)",
+   "pay": "$48,405-$92,746 (2025)",
+   "needs": [
+    "Permanent NYS Civil Service FF",
+    "229 cert + NYS EMT-B or higher"
+   ],
+   "deadline": "rolling",
+   "apply": "Email resume, cover letter + certs: irondequoitfire.org",
+   "source": "https://irondequoitfire.org/now-hiring-lateral-firefighter-emt-transfers/",
+   "verified": "2026-12-21"
   }
  ]
 }

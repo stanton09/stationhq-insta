@@ -1,6 +1,6 @@
 {
  "_how": "Weekly PA Fire Jobs carousel (scripts/jobs.py, REGION=pa). Only list openings confirmed open on an official department/town/civil-service page. 'verified' = date last confirmed. Openings not re-verified within 8 days or past deadline are dropped automatically. deadline: 'rolling' or YYYY-MM-DD. type: 'per diem' or 'career'.",
- "updated": "2026-12-14",
+ "updated": "2026-12-21",
  "exam": null,
  "jobs": [
   {
@@ -18,7 +18,7 @@
    "deadline": "2026-12-30",
    "apply": "Application to City HR, 10 E. Church St (fee)",
    "source": "https://www.bethlehem-pa.gov/Careers",
-   "verified": "2026-12-14"
+   "verified": "2026-12-21"
   },
   {
    "id": "lower-paxton-career-ff",
@@ -35,7 +35,7 @@
    "deadline": "2027-01-04",
    "apply": "Apply via FirefighterApp (link on twp site)",
    "source": "https://www.lowerpaxton-pa.gov/",
-   "verified": "2026-12-14"
+   "verified": "2026-12-21"
   }
  ]
 }

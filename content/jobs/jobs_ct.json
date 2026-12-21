@@ -1,6 +1,6 @@
 {
  "_how": "Weekly CT Fire Jobs carousel (scripts/jobs.py, REGION=ct). Only list openings confirmed open on an official department/town page. 'verified' = date last confirmed. Openings not re-verified within 8 days or past deadline are dropped automatically. deadline: 'rolling' or YYYY-MM-DD. type: 'per diem' or 'career'.",
- "updated": "2026-12-14",
+ "updated": "2026-12-21",
  "exam": null,
  "jobs": [
   {
@@ -16,8 +16,8 @@
    ],
    "deadline": "rolling",
    "apply": "Online via town Applitrack (Job ID 535)",
-   "source": "https://www.applitrack.com/westhartford/OnlineApp/JobPostings/view.asp?all=1%3D&embed=1",
-   "verified": "2026-12-14"
+   "source": "https://www.westhartfordct.gov/town-departments/human-resources/job-openings",
+   "verified": "2026-12-21"
   },
   {
    "id": "hartford-firefighter",
@@ -33,7 +33,7 @@
    "deadline": "rolling",
    "apply": "City of Hartford GovernmentJobs page",
    "source": "https://www.hartfordct.gov/Government/Departments/Fire",
-   "verified": "2026-12-14"
+   "verified": "2026-12-21"
   },
   {
    "id": "easthartford-ff-paramedic",
@@ -49,7 +49,7 @@
    "deadline": "rolling",
    "apply": "governmentjobs.com/careers/easthartfordct",
    "source": "https://www.governmentjobs.com/careers/easthartfordct/jobs/5087976/firefighter-paramedic",
-   "verified": "2026-12-14"
+   "verified": "2026-12-21"
   }
  ]
 }

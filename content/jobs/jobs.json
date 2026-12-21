@@ -1,6 +1,6 @@
 {
  "_how": "Weekly NJ Fire Jobs carousel (scripts/jobs.py). Only list openings confirmed open on an official department/town page. 'verified' = the date someone last confirmed it. Openings not re-verified in the last 8 days, or past their deadline, are left out automatically. deadline: 'rolling' or YYYY-MM-DD. type: 'per diem' or 'career'.",
- "updated": "2026-12-18",
+ "updated": "2026-12-21",
  "exam": {
   "title": "NJ Civil Service Firefighter Exam (NJFFE)",
   "lines": [
@@ -8,7 +8,7 @@
    "Written exam sessions Dec 2026-Jan 7, 2027"
   ],
   "source": "nj.gov/csc",
-  "verified": "2026-12-18"
+  "verified": "2026-12-21"
  },
  "jobs": [
   {
@@ -26,7 +26,7 @@
    "deadline": "rolling",
    "apply": "obfd3.com: Application for Employment (PrimePoint)",
    "source": "https://www.obfd3.com/help-wanted-in-sayreville-nj-for-old-bridge-per-diem-firefighters",
-   "verified": "2026-12-18"
+   "verified": "2026-12-21"
   },
   {
    "id": "hopewell-fd1-perdiem",
@@ -42,8 +42,8 @@
    ],
    "deadline": "rolling",
    "apply": "Mail application + certs to Hiring Committee, Titusville",
-   "source": "https://hopewelltwp.org/458/Employment-Opportunity",
-   "verified": "2026-12-18"
+   "source": "https://www.hopewelltwp.org/458/Employment-Opportunity",
+   "verified": "2026-12-21"
   },
   {
    "id": "upperfreehold-perdiem",
@@ -60,7 +60,7 @@
    "deadline": "rolling",
    "apply": "Email UFTNJADMIN@UFTNJ.COM or mail to Twp",
    "source": "https://uftnj.com/",
-   "verified": "2026-12-18"
+   "verified": "2026-12-21"
   },
   {
    "id": "jackson-fd4-lateral",
