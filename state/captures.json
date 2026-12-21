@@ -1197,7 +1197,7 @@
       "source_seconds": 5,
       "start": 0,
       "asset": "tall28guy_De9wVhKyQcQ.mp4",
-      "posted": false
+      "posted": true
     },
     "tall28guy_De9wC10Sfo_": {
       "user": "tall28guy",
@@ -2637,7 +2637,7 @@
       "posted": false
     }
   },
-  "last_day": "2026-12-18",
+  "last_day": "2026-12-21",
   "today_count": 1,
   "hold_until": {
     "garden_state_size_up": "2026-11-13"
