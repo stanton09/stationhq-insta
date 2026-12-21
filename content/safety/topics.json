@@ -451,9 +451,8 @@
   ],
   "head": "Wood stoves burn wood. Not trash.",
   "cap": "Running the wood stove this month?\n\nBurn only wood or wood pellets. No paper, no trash, no liquid fuel. Keep anything that can burn 3 feet away, and put the fire out before you go to bed or leave the house (USFA).\n\nHalf of home heating fires happen in December, January and February.",
-  "photo_id": "image:2665885",
-  "rebuild": true,
-  "pick": true
+  "photo_id": "image:378201",
+  "rebuild": true
  },
  {
   "day": "2027-01-15",
@@ -466,9 +465,7 @@
   ],
   "head": "Frozen pipe? Put the torch down.",
   "cap": "A torch on a frozen pipe can light the wall behind it, and you won't see it until it's moving.\n\nOpen the faucet and warm the pipe slowly with a hair dryer or warm room air. Never a torch or any open flame.\n\nKnow where your water shutoff is before you need it.",
-  "photo_id": "image:9949395",
-  "rebuild": true,
-  "pick": true
+  "photo_id": "image:9949395"
  },
  {
   "day": "2027-01-18",
@@ -493,9 +490,7 @@
   ],
   "head": "Shovel the back door too.",
   "cap": "Everybody digs out the front steps and the car. Then they quit.\n\nYou need two ways out of the house, and a door that's snowed shut isn't one of them. Clear the back door, the deck stairs and any ground floor window you'd use to get out.\n\nYou may have less than 2 minutes to get out in a fire (USFA).",
-  "photo_id": "image:9492956",
-  "rebuild": true,
-  "pick": true
+  "photo_id": "image:9492956"
  },
  {
   "day": "2027-01-22",
@@ -533,9 +528,8 @@
   ],
   "head": "Would they hear the smoke alarm?",
   "cap": "Mom takes her hearing aids out at night. Would she wake up?\n\nThey make smoke alarms with a strobe light and a shaker that goes under the pillow or bed. There are low-pitched ones too, for people who are hard of hearing (USFA).\n\nHalf of home fire deaths happen at night. Go check on your folks.",
-  "photo_id": "image:1647205",
-  "rebuild": true,
-  "pick": true
+  "photo_id": "image:1607811",
+  "rebuild": true
  },
  {
   "day": "2027-01-29",
@@ -548,8 +542,7 @@
   ],
   "head": "Can we find your house at night?",
   "cap": "Go stand in the street tonight and look at your house. Can you read the number?\n\nIf it's behind a bush, buried in snow or the same color as the siding, we're out there looking for it. Big numbers, light on them, both sides of the mailbox.\n\nA small flame can turn into a major fire in under 30 seconds (USFA). Don't make us hunt.",
-  "photo_id": "image:7462029",
-  "rebuild": true,
-  "pick": true
+  "photo_id": "image:2939711",
+  "rebuild": true
  }
 ]
