@@ -1769,7 +1769,8 @@
       "source_seconds": 52,
       "start": 0,
       "asset": "firetrainingandconsultants_DX2sN0xi9zW.mp4",
-      "posted": false
+      "posted": true,
+      "story_only": true
     },
     "downdirtyfiretraining_DfIZcJ-scD2": {
       "user": "downdirtyfiretraining",
@@ -2643,8 +2644,8 @@
     "garden_state_size_up": "2026-11-13"
   },
   "story": {
-    "date": "2026-12-16",
+    "date": "2026-12-22",
     "count": 1,
-    "last_page": "tall28guy"
+    "last_page": "firetrainingandconsultants"
   }
 }
