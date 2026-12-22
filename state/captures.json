@@ -2634,10 +2634,10 @@
       "source_seconds": 14,
       "start": 0,
       "asset": "eckert_335_DhFxCZEgTOj.mp4",
-      "posted": false
+      "posted": true
     }
   },
-  "last_day": "2026-12-21",
+  "last_day": "2026-12-22",
   "today_count": 1,
   "hold_until": {
     "garden_state_size_up": "2026-11-13"
