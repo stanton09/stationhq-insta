@@ -1282,6 +1282,162 @@ show('dsmoke',0,8900,0,300,null);show('c2',9100,10400,250,250,'scale(.4)');
 show('phone',11000,17500,300,300,'translateY(40px)');show('c3',11700,14300,250,250,'scale(.4)');
 ${endJs(17500, DOOR_T)}`);
 
+// ---------------- Gas fireplace glass (CPSC) ----------------
+const FG_T = 19500;
+const heatWave = (x) => `<path d="M ${x} 600 c 22 -30 -22 -50 0 -80 c 22 -30 -22 -50 0 -80 c 22 -30 -22 -50 0 -80"/>`;
+const fireglass = page(`
+<div class=hl id=h1>Gas fireplace on?<br><em>The glass gets hot</em></div>
+<div class=hl id=h2>Keep little hands<br><em>off the glass</em></div>
+<div class=hl id=h3>Older one?<br><em>Add a barrier</em></div>
+<div class=hl id=h4>Buying new?<br><em>Barrier built in</em></div>
+<svg class=ill viewBox="0 0 1080 900">${ROOM}
+ <rect x="280" y="240" width="520" height="460" rx="10" fill="#4A4F58"/>
+ ${[[300, 270], [420, 270], [560, 270], [680, 270], [300, 660], [520, 660], [680, 660]].map(([x, y]) => `<rect x="${x}" y="${y}" width="100" height="26" rx="6" fill="#565C66"/>`).join('')}
+ <rect x="250" y="210" width="580" height="40" rx="8" fill="#6B5A48"/>
+ <rect x="340" y="330" width="400" height="300" rx="10" fill="#14161A"/>
+ <rect x="400" y="590" width="280" height="30" rx="14" fill="#5C3D24"/>
+ <g id=fl>${flames(450, 600, .6)}${flames(545, 600, .85)}${flames(635, 600, .6)}</g>
+ <rect id=glow x="340" y="330" width="400" height="300" rx="10" fill="#FF7A2F" opacity=".22"/>
+ <path d="M 380 360 l 70 0 l -40 120 l -50 0 z" fill="#fff" opacity=".12"/>
+ <rect x="340" y="330" width="400" height="300" rx="10" fill="none" stroke="#C9CFD8" stroke-width="14"/>
+ <g id=heat stroke="#F2C230" stroke-width="8" fill="none" stroke-linecap="round" opacity=".8">${heatWave(400)}${heatWave(540)}${heatWave(680)}</g>
+ <rect x="250" y="690" width="580" height="40" rx="6" fill="#5C6470"/>
+ <g id=hot><rect x="850" y="400" width="190" height="96" rx="22" fill="#F2C230"/><path d="M 850 430 l -40 18 l 40 18 z" fill="#F2C230"/><text x="945" y="470" text-anchor="middle" font-family="BC" font-weight="800" font-size="64" fill="#1F242C">HOT!</text></g>
+ <g id=bar><rect x="315" y="305" width="450" height="380" rx="16" fill="rgba(15,17,21,.35)"/>
+  <g stroke="#9AA3AF" stroke-width="4" opacity=".75">${Array.from({ length: 14 }, (_, i) => `<line x1="${345 + i * 30}" y1="305" x2="${345 + i * 30}" y2="685"/>`).join('')}${Array.from({ length: 12 }, (_, i) => `<line x1="315" y1="${335 + i * 30}" x2="765" y2="${335 + i * 30}"/>`).join('')}</g>
+  <rect x="315" y="305" width="450" height="380" rx="16" fill="none" stroke="#C9CFD8" stroke-width="14"/>
+  <rect x="300" y="680" width="70" height="20" rx="8" fill="#C9CFD8"/><rect x="710" y="680" width="70" height="20" rx="8" fill="#C9CFD8"/></g>
+ <g id=kid><rect x="104" y="720" width="30" height="90" rx="12" fill="#33465F"/><rect x="142" y="720" width="30" height="90" rx="12" fill="#33465F"/>
+  <rect x="88" y="610" width="100" height="130" rx="36" fill="#9B6BD6"/><circle cx="138" cy="566" r="46" fill="#E0B48A"/>
+  <path d="M 96 556 c 4 -52 80 -52 84 0 c -20 -14 -64 -14 -84 0 z" fill="#8A5A34"/>
+  <path d="M 172 650 L 250 600" stroke="#9B6BD6" stroke-width="26" stroke-linecap="round"/><circle cx="254" cy="598" r="16" fill="#E0B48A"/></g>
+ <g id=tag><line x1="800" y1="250" x2="880" y2="300" stroke="#C9CFD8" stroke-width="5"/>
+  <rect x="840" y="300" width="220" height="150" rx="18" fill="#2EA05A"/><circle cx="866" cy="326" r="9" fill="#0B0D10"/>
+  <text x="950" y="368" text-anchor="middle" font-family="BC" font-weight="800" font-size="48" fill="#fff">BARRIER</text>
+  <text x="950" y="424" text-anchor="middle" font-family="BC" font-weight="800" font-size="48" fill="#fff">BUILT IN</text></g>
+ ${XM('x1', 330, 590, 70)}${CHK('c1', 140, 440)}${CHK('c2', 880, 220)}${CHK('c3', 950, 540)}
+</svg>
+<div class=fact id=fact><b>Under the safety standard that took effect in 2015, gas fireplace glass hotter than 172°F needs a barrier to keep hands off it.</b><small>Source: U.S. Consumer Product Safety Commission</small></div>
+${END}`, FG_T, `
+show('h1',0,3000);show('h2',3000,6600);show('h3',6600,10000);show('h4',10000,13300);show('fact',13300,16500,300,300);
+document.getElementById('fl').animate([{transform:'scale(1,1)'},{transform:'scale(1.03,1.1)'},{transform:'scale(.99,.95)'},{transform:'scale(1,1)'}],{duration:700,iterations:28});
+document.getElementById('fl').style.transformOrigin='center bottom';
+document.getElementById('glow').animate([{opacity:.15},{opacity:.35},{opacity:.15}],{duration:1200,iterations:17});
+document.getElementById('heat').animate([{transform:'translateY(10px)'},{transform:'translateY(-14px)'},{transform:'translateY(10px)'}],{duration:1400,iterations:14});
+show('hot',0,6600,0,300,'scale(.5)');
+${moveJs('kid', FG_T, [[0, 'none'], [900, 'none'], [2100, 'translateX(90px)'], [3500, 'translateX(90px)'], [4600, 'translateX(-30px)'], [FG_T, 'translateX(-30px)']])}
+show('x1',2100,3400,250,250,'scale(.4)');show('c1',4800,6600,250,250,'scale(.4)');
+show('bar',6900,16500,350,300,'scale(1.08)');show('c2',7800,10000,250,250,'scale(.4)');
+show('tag',10300,16500,350,300,'translateY(-30px)');show('c3',11300,13300,250,250,'scale(.4)');
+${endJs(16500, FG_T)}`);
+
+// ---------------- Smell gas? Get out (CPSC) ----------------
+const GAS_T = 19500;
+const gasPuffs = (id, pts) => `<g id=${id} fill="#A8C66C">${pts.map(([x, y, r]) => `<circle cx="${x}" cy="${y}" r="${r}" opacity=".4"/>`).join('')}</g>`;
+const adultFig = (x, shirt) => `<rect x="${x + 12}" y="560" width="34" height="140" rx="12" fill="#33465F"/><rect x="${x + 58}" y="560" width="34" height="140" rx="12" fill="#33465F"/>
+  <rect x="${x}" y="380" width="104" height="200" rx="40" fill="${shirt}"/><circle cx="${x + 52}" cy="325" r="50" fill="#C68A64"/><path d="M ${x + 4} 316 c 6 -58 90 -58 96 0 c -24 -18 -72 -18 -96 0 z" fill="#2A1E16"/>`;
+const gasleak = page(`
+<div class=hl id=h1>Smell gas?<br><em>Hear a hiss?</em></div>
+<div class=hl id=h2><em>Don't touch</em><br>lights or phones</div>
+<div class=hl id=h3>Get everyone<br><em>out now</em></div>
+<div class=hl id=h4>Then call<br><em>from outside</em></div>
+<svg class=ill viewBox="0 0 1080 900">
+ <g id=inside>${ROOM}
+  <polygon points="700,90 900,90 960,200 640,200" fill="#8B929C"/><rect x="640" y="200" width="320" height="16" fill="#6B727C"/>
+  <ellipse cx="720" cy="402" rx="60" ry="12" fill="#1F242C"/><ellipse cx="880" cy="402" rx="60" ry="12" fill="#1F242C"/>
+  <rect x="640" y="410" width="320" height="40" rx="6" fill="#E9ECF0"/>
+  ${[690, 750, 850, 910].map(x => `<circle cx="${x}" cy="430" r="13" fill="#1F242C"/>`).join('')}
+  <rect x="640" y="450" width="320" height="250" fill="#C9CFD8"/><rect x="680" y="490" width="240" height="150" rx="12" fill="#1F242C"/><rect x="700" y="470" width="200" height="12" rx="6" fill="#8B929C"/>
+  <rect x="440" y="330" width="70" height="110" rx="10" fill="#E9ECF0"/><rect x="465" y="358" width="20" height="54" rx="6" fill="#9AA3AF"/>
+  <g>${adultFig(170, '#5BA8FF')}</g>
+  <g id=ph><rect x="300" y="450" width="86" height="146" rx="16" fill="#1F242C" stroke="#C9CFD8" stroke-width="6"/><rect x="312" y="472" width="62" height="96" rx="6" fill="#5B7BA6"/></g>
+  ${gasPuffs('gas', [[700, 350, 40], [770, 300, 46], [640, 290, 50], [560, 330, 44], [600, 230, 54], [480, 260, 46], [700, 220, 40], [520, 160, 44], [410, 200, 48]])}
+  <text id=hiss x="860" y="330" text-anchor="middle" font-family="BC" font-weight="800" font-size="76" fill="#F2C230">HSSSS</text>
+ </g>
+ ${XM('x1', 475, 385, 80)}${XM('x2', 343, 523, 80)}
+ <g id=outside><rect x="0" y="0" width="1080" height="900" fill="#0F1622"/>
+  ${[[60, 60], [250, 40], [160, 200], [1010, 50], [340, 130], [420, 40]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="5" fill="#E6EEF5"/>`).join('')}
+  <rect x="0" y="700" width="1080" height="200" fill="#DCE4EE"/>
+  <polygon points="470,300 760,110 1050,300" fill="#1E2C40"/><path d="M 470 300 L 760 110 L 1050 300" stroke="#E6EEF5" stroke-width="18" fill="none" stroke-linejoin="round"/>
+  <rect x="500" y="300" width="520" height="400" fill="#2B3E5A"/>
+  <rect x="820" y="400" width="150" height="130" rx="6" fill="#F2E7B8"/><path d="M 895 400 v 130 M 820 465 h 150" stroke="#2B3E5A" stroke-width="8"/>
+  <rect x="560" y="430" width="170" height="270" fill="#1A1E25"/>
+  ${gasPuffs('gas2', [[610, 470, 30], [680, 500, 34], [640, 420, 28], [700, 380, 30]])}
+  <rect x="552" y="422" width="186" height="280" fill="none" stroke="#E6EEF5" stroke-width="12"/>
+  <g id=fam><g>${adultFig(540, '#5BA8FF')}</g>
+   <rect x="676" y="620" width="24" height="90" rx="10" fill="#33465F"/><rect x="706" y="620" width="24" height="90" rx="10" fill="#33465F"/>
+   <rect x="666" y="530" width="76" height="110" rx="28" fill="#9B6BD6"/><circle cx="704" cy="492" r="40" fill="#E0B48A"/><path d="M 666 484 c 4 -46 72 -46 76 0 c -18 -12 -58 -12 -76 0 z" fill="#8A5A34"/></g>
+ </g>
+ <g id=call><rect x="260" y="40" width="200" height="300" rx="30" fill="#1F242C" stroke="#C9CFD8" stroke-width="8"/><rect x="280" y="78" width="160" height="200" rx="10" fill="#0B0D10"/>
+  <text x="360" y="165" text-anchor="middle" font-family="BC" font-weight="800" font-size="58" fill="#fff">GAS</text><text x="360" y="225" text-anchor="middle" font-family="BC" font-weight="800" font-size="58" fill="#fff">CO.</text>
+  <circle cx="360" cy="308" r="15" fill="#2EA05A"/></g>
+ ${CHK('c1', 400, 330)}${CHK('c2', 510, 60)}
+</svg>
+<div class=fact id=fact><b>Smell gas or hear it leaking? Leave your home right away and call local gas authorities from outside.</b><small>Source: U.S. Consumer Product Safety Commission</small></div>
+${END}`, GAS_T, `
+show('h1',0,3000);show('h2',3000,6600);show('h3',6600,10000);show('h4',10000,13300);show('fact',13300,16500,300,300);
+document.getElementById('gas').animate([{transform:'translate(0,0)'},{transform:'translate(-24px,-18px)'},{transform:'translate(0,0)'}],{duration:2000,iterations:10});
+document.getElementById('gas2').animate([{transform:'translate(0,0)'},{transform:'translate(14px,-16px)'},{transform:'translate(0,0)'}],{duration:1800,iterations:11});
+document.getElementById('hiss').animate([{opacity:1},{opacity:.35},{opacity:1}],{duration:600,iterations:10});
+show('hiss',0,3200,0,250,null);
+show('x1',3700,6600,250,250,'scale(.4)');show('x2',4400,6600,250,250,'scale(.4)');
+show('outside',6600,16500,300,300,null);
+${moveJs('fam', GAS_T, [[0, 'none'], [7000, 'none'], [8300, 'translateX(-440px)'], [GAS_T, 'translateX(-440px)']])}
+show('c1',8600,10000,250,250,'scale(.4)');
+show('call',10300,16500,300,300,'translateY(40px)');show('c2',11200,13300,250,250,'scale(.4)');
+${endJs(16500, GAS_T)}`);
+
+// ---------------- New Year's fireworks (CPSC) ----------------
+const FW_T = 19500;
+const burst = (id, cx, cy, r, c) => `<g id=${id}>${Array.from({ length: 12 }, (_, i) => { const a = i * Math.PI / 6, x1 = cx + Math.cos(a) * r * .3, y1 = cy + Math.sin(a) * r * .3, x2 = cx + Math.cos(a) * r, y2 = cy + Math.sin(a) * r; return `<line x1="${x1.toFixed(1)}" y1="${y1.toFixed(1)}" x2="${x2.toFixed(1)}" y2="${y2.toFixed(1)}" stroke="${c}" stroke-width="8" stroke-linecap="round"/><circle cx="${(cx + Math.cos(a) * r * 1.15).toFixed(1)}" cy="${(cy + Math.sin(a) * r * 1.15).toFixed(1)}" r="8" fill="${c}"/>`; }).join('')}</g>`;
+const fireworks = page(`
+<div class=hl id=h1>New Year's<br><em>fireworks?</em></div>
+<div class=hl id=h2>Kids stay back,<br><em>even sparklers</em></div>
+<div class=hl id=h3>Light one,<br><em>back away fast</em></div>
+<div class=hl id=h4>A dud? <em>Don't<br>relight it</em></div>
+<svg class=ill viewBox="0 0 1080 900">
+ <rect x="0" y="0" width="1080" height="700" fill="#0F1622"/><rect x="0" y="700" width="1080" height="200" fill="#1A2E22"/><rect x="0" y="696" width="1080" height="8" fill="#24402E"/>
+ ${[[60, 60], [470, 60], [160, 330], [1010, 70], [760, 380], [980, 470], [40, 520], [400, 420]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="5" fill="#E6EEF5"/>`).join('')}
+ ${burst('b1', 250, 200, 130, '#E0312B')}${burst('b2', 600, 150, 110, '#F2C230')}${burst('b3', 870, 270, 125, '#5BA8FF')}
+ <g id=kid><rect x="244" y="730" width="30" height="90" rx="12" fill="#33465F"/><rect x="282" y="730" width="30" height="90" rx="12" fill="#33465F"/>
+  <rect x="228" y="620" width="100" height="130" rx="36" fill="#9B6BD6"/><circle cx="278" cy="576" r="46" fill="#E0B48A"/>
+  <path d="M 236 566 c 4 -52 80 -52 84 0 c -20 -14 -64 -14 -84 0 z" fill="#8A5A34"/>
+  <path d="M 312 660 L 370 630" stroke="#9B6BD6" stroke-width="24" stroke-linecap="round"/><circle cx="374" cy="628" r="15" fill="#E0B48A"/>
+  <g id=spk><line x1="374" y1="628" x2="440" y2="540" stroke="#8B929C" stroke-width="7" stroke-linecap="round"/>${burst('spkb', 444, 534, 34, '#F2C230')}</g></g>
+ <g id=fount><polygon points="650,820 750,820 728,720 672,720" fill="#E0312B"/><rect x="664" y="760" width="72" height="16" fill="#F2C230"/><path d="M 700 720 q 10 -24 -4 -40" stroke="#C9CFD8" stroke-width="5" fill="none"/></g>
+ <g id=fuse><circle cx="696" cy="680" r="16" fill="#F2C230"/><circle cx="696" cy="680" r="30" fill="#FF7A2F" opacity=".4"/></g>
+ <g id=spray>${Array.from({ length: 9 }, (_, i) => { const a = -Math.PI / 2 + (i - 4) * .16; return `<line x1="700" y1="712" x2="${(700 + Math.cos(a) * 300).toFixed(0)}" y2="${(712 + Math.sin(a) * 300).toFixed(0)}" stroke="${i % 2 ? '#F2C230' : '#FF7A2F'}" stroke-width="9" stroke-linecap="round" stroke-dasharray="26 22"/>`; }).join('')}</g>
+ <g id=adult>${adultFig(520, '#2EA05A').replace(/y="560"/g, 'y="680"').replace(/height="140"/g, 'height="140"').replace('y="380"', 'y="500"').replace('cy="325"', 'cy="445"').replace('M 524 316', 'M 524 436')}</g>
+ <g id=dud><rect x="840" y="740" width="54" height="80" rx="6" fill="#5BA8FF"/><rect x="840" y="760" width="54" height="12" fill="#F2C230"/><path d="M 867 740 q 10 -20 -2 -36" stroke="#C9CFD8" stroke-width="5" fill="none"/></g>
+ <g id=lighter><rect x="930" y="640" width="46" height="96" rx="10" fill="#E0312B"/><rect x="930" y="620" width="46" height="24" rx="4" fill="#C9CFD8"/><path d="M 942 620 c -6 -20 8 -36 14 -48 c 8 16 18 30 8 48 z" fill="#F2C230"/></g>
+ <text id=wait x="860" y="640" text-anchor="middle" font-family="BC" font-weight="800" font-size="70" fill="#F2C230">WAIT 20 MIN</text>
+ <g id=bkt><path d="M 540 720 L 720 720 L 700 840 L 560 840 Z" fill="#8B929C"/><ellipse cx="630" cy="722" rx="90" ry="18" fill="#5BA8FF"/><path d="M 548 724 q 82 -110 164 0" stroke="#C9CFD8" stroke-width="7" fill="none"/></g>
+ ${XM('x1', 420, 560, 80)}${XM('x2', 900, 640, 80)}${CHK('c1', 160, 430)}${CHK('c2', 960, 420)}${CHK('c3', 800, 560)}
+ ${RULER('r1', 250, 640, 860, '')}
+</svg>
+<div class=fact id=fact><b>In 2025, fireworks were linked to at least 15 deaths and an estimated 13,000 ER-treated injuries.</b><small>Source: U.S. Consumer Product Safety Commission</small></div>
+${END}`, FW_T, `
+show('h1',0,3000);show('h2',3000,6600);show('h3',6600,10000);show('h4',10000,13300);show('fact',13300,16500,300,300);
+[['b1',0],['b2',400],['b3',800]].forEach(([id,d])=>document.getElementById(id).animate([{transform:'scale(.9)',opacity:.9},{transform:'scale(1)',opacity:1,offset:.3},{transform:'scale(1.1)',opacity:.2},{transform:'scale(.9)',opacity:.9}],{duration:1400,delay:d,iterations:2}));
+document.getElementById('spkb').animate([{transform:'scale(.8) rotate(0deg)'},{transform:'scale(1.2) rotate(15deg)'},{transform:'scale(.8) rotate(0deg)'}],{duration:300,iterations:20});
+show('kid',2900,16500,300,300,null);show('spk',2900,5200,0,250,null);
+${moveJs('kid', FW_T, [[0, 'none'], [4800, 'none'], [5800, 'translateX(-190px)'], [FW_T, 'translateX(-190px)']])}
+show('x1',3600,4900,250,250,'scale(.4)');show('c1',5900,6600,250,250,'scale(.4)');
+show('fount',2900,10000,300,300,null);
+show('adult',6600,16500,300,300,null);
+${moveJs('adult', FW_T, [[0, 'translateX(60px)'], [7600, 'translateX(60px)'], [8400, 'translateX(-130px)'], [FW_T, 'translateX(-130px)']])}
+show('fuse',7100,8500,150,200,'scale(.3)');
+document.getElementById('fuse').animate([{transform:'scale(.8)'},{transform:'scale(1.25)'},{transform:'scale(.8)'}],{duration:250,iterations:60});
+show('spray',8500,10000,200,300,'scale(.2)');
+document.getElementById('spray').style.transformOrigin='center bottom';
+show('c2',9000,10000,250,250,'scale(.4)');
+show('dud',10000,16500,300,300,null);
+${moveJs('dud', FW_T, [[0, 'none'], [12000, 'none'], [12700, 'translate(-237px,-70px)'], [FW_T, 'translate(-237px,-70px)']])}
+show('lighter',10300,11700,250,250,'translateX(40px)');show('x2',10800,11700,250,250,'scale(.4)');
+show('wait',11800,13300,250,300);show('bkt',11900,16500,300,300,null);show('c3',12800,13300,200,200,'scale(.4)');
+show('r1',5600,6600,250,250);
+${endJs(16500, FW_T)}`);
+
 const EXPLAINERS = {
   heaters: { html: heater, secs: HEATER_T / 1000, sounds: [3.2, 4.6, 5.2, 7.0, 7.5, 9.8, 10.4, 12.6, 15.8, 18.8],
     caption: `Space heater season. 🔥\n\nGive it 3 feet on every side, plug it straight into the wall (never a power strip or extension cord), and turn it off when you leave the room or go to bed.\n\nPortable heaters cause just 3% of home heating fires, but 41% of the deadly ones (U.S. Fire Administration).\n\nShare this with your community. Departments, feel free to repost to your story.\n\n#firesafety #spaceheater #winterfiresafety #fireprevention #firedepartment #stationhq` },
@@ -1335,6 +1491,12 @@ const EXPLAINERS = {
     caption: `Big holiday meal coming up? Stay with the stove. 🍳\n\nNever leave cooking food unattended. Keep oven mitts, wooden utensils and food packaging away from the stovetop. If a grease fire starts, slide a lid over the pan and turn off the burner. Never use water.\n\n45% of home fires each year are cooking-related (U.S. Consumer Product Safety Commission).\n\nShare this with your community. Departments, feel free to repost to your story.\n\n#cookingsafety #kitchensafety #holidayfiresafety #firesafety #firedepartment #stationhq` },
   closedoor: { html: closedoor, secs: DOOR_T / 1000, sounds: [3.0, 3.8, 4.1, 6.8, 8.9, 9.1, 10.4, 11.0, 11.7, 14.3, 17.5],
     caption: `Kids finally asleep on Christmas Eve? Do one more thing before you turn in. 🚪\n\nClose the bedroom doors. If there's ever a fire, close the door behind you on the way out. If you can't get out, get behind a closed door and call 911.\n\nA closed door may slow the spread of smoke, heat and fire (U.S. Fire Administration).\n\nShare this with your community. Departments, feel free to repost to your story.\n\n#closebeforeyoudoze #christmaseve #holidayfiresafety #firesafety #firedepartment #stationhq` },
+  fireglass: { html: fireglass, secs: FG_T / 1000, sounds: [2.1, 3.0, 4.8, 6.6, 6.9, 7.8, 10.0, 10.3, 11.3, 13.3, 16.5],
+    caption: `Gas fireplace keeping the house warm this week? Keep an eye on the little ones. 🔥\n\nThe glass front can get hot enough to burn. Keep kids away from it, put a protective barrier in front of an older glass-front fireplace, and if you're buying a new one, look for a model with the barrier already installed.\n\nUnder the safety standard that took effect in 2015, vented gas fireplaces with glass hotter than 172°F need a barrier that keeps hands off the glass (U.S. Consumer Product Safety Commission).\n\nShare this with your community. Departments, feel free to repost to your story.\n\n#gasfireplace #childsafety #burnprevention #winterfiresafety #firedepartment #stationhq` },
+  gasleak: { html: gasleak, secs: GAS_T / 1000, sounds: [3.0, 3.7, 4.4, 6.6, 8.6, 10.0, 10.3, 11.2, 13.3, 16.5],
+    caption: `Furnace, stove and water heater all working hard this week? Know what to do if you smell gas. 💨\n\nDon't turn lights on or off and don't use your phone inside. Get everyone out of the house, then call your gas company from outside.\n\nIf you smell gas or hear gas leaking, leave your home immediately and contact local gas authorities from outside the home (U.S. Consumer Product Safety Commission).\n\nShare this with your community. Departments, feel free to repost to your story.\n\n#gasleak #naturalgas #wintersafety #homesafety #firedepartment #stationhq` },
+  fireworks: { html: fireworks, secs: FW_T / 1000, sounds: [0.4, 0.8, 1.2, 3.0, 3.6, 5.9, 6.6, 8.5, 9.0, 10.0, 10.8, 12.8, 13.3, 16.5],
+    caption: `Ringing in the new year with fireworks? 🎆\n\nKeep kids away from all fireworks, sparklers included. Light one at a time and move back quickly. If one doesn't go off, don't relight it. Wait at least 20 minutes, then soak it in water. Safest bet? Go watch a public display.\n\nIn 2025, fireworks were linked to at least 15 deaths and an estimated 13,000 ER-treated injuries (U.S. Consumer Product Safety Commission).\n\nShare this with your community. Departments, feel free to repost to your story.\n\n#fireworks #newyearseve #fireworksafety #firesafety #firedepartment #stationhq` },
 };
 
 function soundTrack(file, secs, times) {
