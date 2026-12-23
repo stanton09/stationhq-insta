@@ -1172,7 +1172,8 @@
       "source_seconds": 22,
       "start": 0,
       "asset": "tall28guy_DfBRf5VAPvQ.mp4",
-      "posted": false
+      "posted": true,
+      "story_only": true
     },
     "tall28guy_De95wfZyor7": {
       "user": "tall28guy",
@@ -2644,8 +2645,8 @@
     "garden_state_size_up": "2026-11-13"
   },
   "story": {
-    "date": "2026-12-22",
+    "date": "2026-12-23",
     "count": 1,
-    "last_page": "firetrainingandconsultants"
+    "last_page": "tall28guy"
   }
 }
