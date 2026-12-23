@@ -283,7 +283,7 @@
       "source_seconds": 59,
       "start": 0,
       "asset": "bcfd_truck_5__DHt-ntkxRI5.mp4",
-      "posted": false
+      "posted": true
     },
     "bcfd_truck_5__DHq1ueVpKSA": {
       "user": "bcfd_truck_5_",
@@ -2638,7 +2638,7 @@
       "posted": true
     }
   },
-  "last_day": "2026-12-22",
+  "last_day": "2026-12-23",
   "today_count": 1,
   "hold_until": {
     "garden_state_size_up": "2026-11-13"
