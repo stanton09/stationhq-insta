@@ -1,14 +1,14 @@
 {
  "_how": "Weekly NY Fire Jobs carousel (scripts/jobs.py, REGION=ny). Only list openings confirmed open on an official department/town/civil-service page. 'verified' = date last confirmed. Openings not re-verified within 8 days or past deadline are dropped automatically. deadline: 'rolling' or YYYY-MM-DD. type: 'per diem' or 'career'.",
- "updated": "2026-12-21",
+ "updated": "2026-12-28",
  "exam": {
   "title": "Buffalo 2027 Firefighter Exam",
   "lines": [
-   "Apply by May 15, 2027 ($0 fee, age 19+)",
+   "Applications due by May 15, 2027 ($0 fee, age 19+)",
    "Written exam Sat. June 26, 2027"
   ],
   "source": "buffalony.gov",
-  "verified": "2026-12-21"
+  "verified": "2026-12-28"
  },
  "jobs": [
   {
@@ -23,10 +23,10 @@
     "Serving NYS career FF + 229 cert",
     "NYS EMT or Paramedic"
    ],
-   "deadline": "2026-12-31",
+   "deadline": "rolling",
    "apply": "jobs.albanyny.gov (online application)",
    "source": "https://jobs.albanyny.gov/default/show_accountment/14029",
-   "verified": "2026-12-21"
+   "verified": "2026-12-28"
   },
   {
    "id": "irondequoit-ff-emt-lateral",
@@ -43,7 +43,41 @@
    "deadline": "rolling",
    "apply": "Email resume, cover letter + certs: irondequoitfire.org",
    "source": "https://irondequoitfire.org/now-hiring-lateral-firefighter-emt-transfers/",
-   "verified": "2026-12-21"
+   "verified": "2026-12-28"
+  },
+  {
+   "id": "kingston-ff-paramedic",
+   "dept": "Kingston Fire Department",
+   "town": "Kingston",
+   "county": "Ulster",
+   "type": "career",
+   "title": "Firefighter Paramedic (continuous exam)",
+   "pay": "$53,988 starting",
+   "needs": [
+    "HS diploma/GED + NYS driver's license",
+    "NYS Paramedic cert at appointment"
+   ],
+   "deadline": "rolling",
+   "apply": "Application + $20 fee to Kingston Civil Service, City Hall",
+   "source": "https://kingston-ny.gov/filestorage/8399/8469/8539/Firefighter_Paramedic_60070410_.pdf",
+   "verified": "2026-12-28"
+  },
+  {
+   "id": "amsterdam-ff-continuous",
+   "dept": "Amsterdam Fire Department",
+   "town": "Amsterdam",
+   "county": "Montgomery",
+   "type": "career",
+   "title": "Firefighter (continuous exam)",
+   "pay": "See posting",
+   "needs": [
+    "HS diploma, age 20 at appointment",
+    "NYS EMT-D at appointment"
+   ],
+   "deadline": "rolling",
+   "apply": "Application at Amsterdam Civil Service, City Hall, 61 Church St",
+   "source": "https://www.amsterdamny.gov/309/Civil-Service-Commission",
+   "verified": "2026-12-28"
   }
  ]
 }

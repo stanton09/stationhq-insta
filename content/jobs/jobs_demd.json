@@ -1,6 +1,6 @@
 {
  "_how": "Weekly DE/MD Fire Jobs carousel (scripts/jobs.py, REGION=demd). Only list openings confirmed open on an official department/government page. 'verified' = date last confirmed. Openings not re-verified within 8 days or past deadline are dropped automatically. deadline: 'rolling' or YYYY-MM-DD. type: 'per diem' or 'career'.",
- "updated": "2026-12-21",
+ "updated": "2026-12-28",
  "exam": null,
  "jobs": [
   {
@@ -18,7 +18,7 @@
    "deadline": "rolling",
    "apply": "Posting + application at hockessin19.com",
    "source": "https://www.hockessin19.com/career-opportunities/",
-   "verified": "2026-12-21"
+   "verified": "2026-12-28"
   },
   {
    "id": "salisbury-ff-emt",
@@ -35,7 +35,7 @@
    "deadline": "rolling",
    "apply": "App + cover letter + resume: salisbury.md/apply",
    "source": "https://salisbury.md/wp-content/uploads/2026/09/FF-EMT-updated-job-poster-2026.pdf",
-   "verified": "2026-12-21"
+   "verified": "2026-12-28"
   },
   {
    "id": "salisbury-ff-paramedic",
@@ -52,7 +52,58 @@
    "deadline": "rolling",
    "apply": "App + cover letter + resume: salisbury.md/apply",
    "source": "https://salisbury.md/wp-content/uploads/2026/09/FF-Paramedic-updated-job-poster-2026.pdf",
-   "verified": "2026-12-21"
+   "verified": "2026-12-28"
+  },
+  {
+   "id": "delcity-career-ffemt",
+   "dept": "Delaware City Fire Co. (Sta. 15)",
+   "town": "Delaware City, DE",
+   "county": "New Castle",
+   "type": "career",
+   "title": "Career Firefighter/EMT (1 spot)",
+   "pay": "See posting",
+   "needs": [
+    "Career FF/EMT position",
+    "Apply via contact form"
+   ],
+   "deadline": "2027-01-04",
+   "apply": "Contact form at dcfc15.com/employment",
+   "source": "https://dcfc15.com/employment/",
+   "verified": "2026-12-28"
+  },
+  {
+   "id": "delcity-pt-ffemt",
+   "dept": "Delaware City Fire Co. (Sta. 15)",
+   "town": "Delaware City, DE",
+   "county": "New Castle",
+   "type": "per diem",
+   "title": "Part-Time Firefighter/EMT",
+   "pay": "$20/hr",
+   "needs": [
+    "Part-time FF/EMT shifts",
+    "Apply via contact form"
+   ],
+   "deadline": "rolling",
+   "apply": "Contact form at dcfc15.com/employment",
+   "source": "https://dcfc15.com/employment/",
+   "verified": "2026-12-28"
+  },
+  {
+   "id": "hagerstown-airport-ff",
+   "dept": "Washington County (Hagerstown Airport)",
+   "town": "Hagerstown, MD",
+   "county": "Washington",
+   "type": "career",
+   "title": "Airport Equipment Operator/Firefighter",
+   "pay": "$57,158/yr",
+   "needs": [
+    "FF II, MD EMT, ARFF + CDL-B",
+    "5+ yrs fire service"
+   ],
+   "deadline": "rolling",
+   "apply": "Apply online at washco-md.net/jobs",
+   "source": "https://www.washco-md.net/?p=127903",
+   "verified": "2026-12-28"
   }
  ]
 }
