@@ -1438,6 +1438,154 @@ show('wait',11800,13300,250,300);show('bkt',11900,16500,300,300,null);show('c3',
 show('r1',5600,6600,250,250);
 ${endJs(16500, FW_T)}`);
 
+// ---------------- Clothing fires: sleeves, robes, stop drop & roll (CPSC) ----------------
+const CF_T = 19500;
+const robeFig = (x) => `<rect x="${x + 18}" y="640" width="28" height="56" rx="10" fill="#C68A64"/><rect x="${x + 58}" y="640" width="28" height="56" rx="10" fill="#C68A64"/>
+  <path d="M ${x + 6} 400 Q ${x + 52} 370 ${x + 98} 400 L ${x + 112} 660 L ${x - 8} 660 Z" fill="#B5838D"/>
+  <path d="M ${x + 52} 384 L ${x + 30} 470 M ${x + 52} 384 L ${x + 74} 470" stroke="#8E5F6A" stroke-width="8" fill="none"/>
+  <rect x="${x}" y="500" width="104" height="16" rx="6" fill="#8E5F6A"/>
+  <circle cx="${x + 52}" cy="330" r="50" fill="#C68A64"/><path d="M ${x + 4} 322 c 6 -58 90 -58 96 0 c -24 -18 -72 -18 -96 0 z" fill="#2A1E16"/>`;
+const sdrFig = (x, y, rot) => `<g transform="translate(${x},${y}) rotate(${rot})" style="transform-box:view-box;transform-origin:0 0">
+  <rect x="-40" y="-110" width="80" height="140" rx="30" fill="#5BA8FF"/><rect x="-34" y="26" width="28" height="104" rx="12" fill="#33465F"/><rect x="6" y="26" width="28" height="104" rx="12" fill="#33465F"/>
+  <circle cx="0" cy="-150" r="40" fill="#C68A64"/><path d="M -38 -156 c 4 -48 72 -48 76 0 c -18 -14 -58 -14 -76 0 z" fill="#2A1E16"/></g>`;
+const smallFlame = (x, y, s) => `<g transform="translate(${x},${y}) scale(${s})" style="transform-box:view-box;transform-origin:0 0"><path d="M -30 0 c -26 -26 -16 -66 6 -96 c 6 26 18 26 20 6 c 4 -26 0 -36 12 -56 c 14 30 30 46 30 76 c 6 -6 8 -16 8 -24 c 16 30 12 66 -8 94 z" fill="#FF7A2F"/><path d="M -12 0 c -12 -26 0 -50 16 -70 c 16 26 30 46 16 70 z" fill="#F2C230"/></g>`;
+const clothingfire = page(`
+<div class=hl id=h1>Cooking in<br><em>a robe?</em></div>
+<div class=hl id=h2>Sleeves <em>away</em><br>from the stove</div>
+<div class=hl id=h3>Robes <em>away</em> from<br>space heaters</div>
+<div class=hl id=h4>On fire? <em>Stop,<br>drop & roll</em></div>
+<svg class=ill viewBox="0 0 1080 900">${ROOM}
+ <rect x="40" y="420" width="300" height="280" fill="#C9CFD8"/><rect x="40" y="410" width="300" height="20" fill="#E9ECF0"/>
+ <rect x="70" y="470" width="240" height="170" rx="12" fill="#1F242C"/><rect x="90" y="450" width="200" height="10" rx="5" fill="#8B929C"/>
+ <rect x="110" y="388" width="140" height="24" rx="6" fill="#4A515C"/><rect x="96" y="372" width="168" height="18" rx="6" fill="#5A626E"/>
+ <g id=burner>${smallFlame(300, 410, .55)}</g>
+ <g id=heat><circle cx="900" cy="590" r="150" fill="#FF7A2F" opacity=".22"/><rect x="820" y="480" width="160" height="210" rx="26" fill="#E9ECF0"/>
+  <rect x="842" y="504" width="116" height="110" rx="12" fill="#3A2A22"/>${[0, 1, 2, 3].map(i => `<rect x="852" y="${516 + i * 24}" width="96" height="10" rx="5" fill="#FF7A2F"/>`).join('')}
+  <rect x="860" y="636" width="80" height="20" rx="8" fill="#E0312B"/></g>
+ <g id=person>${robeFig(430)}
+  <g id=armbad><path d="M 446 404 L 330 392 L 296 404 L 300 470 L 350 452 L 446 450 Z" fill="#B5838D"/><circle cx="300" cy="392" r="18" fill="#C68A64"/></g>
+  <g id=armgood><path d="M 446 410 L 400 450 L 372 430" stroke="#B5838D" stroke-width="34" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M 380 432 L 360 410" stroke="#C68A64" stroke-width="20" stroke-linecap="round"/><circle cx="356" cy="404" r="16" fill="#C68A64"/></g>
+ </g>
+ ${XM('x1', 300, 260, 75)}${CHK('c1', 300, 260)}${XM('x2', 900, 360, 75)}${CHK('c2', 900, 360)}
+ <g id=sdr><rect x="0" y="0" width="1080" height="900" fill="#1A1E25"/><rect x="0" y="700" width="1080" height="200" fill="#101216"/><rect x="0" y="696" width="1080" height="8" fill="#2C323C"/>
+  <g id=p1>${sdrFig(180, 560, 0)}${smallFlame(205, 590, .55)}<text x="180" y="840" text-anchor="middle" font-family="BC" font-weight="800" font-size="96" fill="#F2C230">STOP</text></g>
+  <g id=p2>${sdrFig(470, 650, -90)}<text x="540" y="840" text-anchor="middle" font-family="BC" font-weight="800" font-size="96" fill="#F2C230">DROP</text></g>
+  <g id=p3><g id=roller>${sdrFig(830, 650, -90)}</g>
+   <path d="M 790 540 a 110 70 0 0 1 200 10" stroke="#F2C230" stroke-width="10" fill="none" stroke-linecap="round"/><path d="M 990 550 l -6 -40 l -30 30 z" fill="#F2C230"/>
+   <text x="900" y="840" text-anchor="middle" font-family="BC" font-weight="800" font-size="96" fill="#F2C230">ROLL</text></g>
+ </g>
+</svg>
+<div class=fact id=fact><b>Adults over 65 are about 16% of the population but account for 77% of clothing fire deaths.</b><small>Source: U.S. Consumer Product Safety Commission</small></div>
+${END}`, CF_T, `
+show('h1',0,3000);show('h2',3000,6600);show('h3',6600,10000);show('h4',10000,13300);show('fact',13300,16500,300,300);
+document.getElementById('burner').animate([{transform:'scale(1)'},{transform:'scale(1.12,1.2)'},{transform:'scale(1)'}],{duration:500,iterations:40});
+document.getElementById('heat').animate([{opacity:1},{opacity:.85},{opacity:1}],{duration:1200,iterations:16});
+show('armbad',0,4700,0,200,null);show('armgood',4700,16500,200,300,null);
+show('x1',3500,4700,250,250,'scale(.4)');show('c1',5000,6600,250,250,'scale(.4)');
+${moveJs('person', CF_T, [[0, 'none'], [6700, 'none'], [7500, 'translateX(220px)'], [8600, 'translateX(220px)'], [9200, 'translateX(80px)'], [CF_T, 'translateX(80px)']])}
+show('x2',7600,8700,250,250,'scale(.4)');show('c2',9300,10000,250,250,'scale(.4)');
+show('sdr',10000,16500,300,300,null);
+show('p1',10200,16500,250,300,'translateY(30px)');show('p2',11000,16500,250,300,'translateY(30px)');show('p3',11800,16500,250,300,'translateY(30px)');
+document.getElementById('roller').animate([{transform:'translateX(0)'},{transform:'translateX(-40px)'},{transform:'translateX(0)'}],{duration:900,delay:11800,iterations:5});
+${endJs(16500, CF_T)}`);
+
+// ---------------- Microwave fires (USFA) ----------------
+const MW_T = 19500;
+const microwave = page(`
+<div class=hl id=h1>Fire in the<br><em>microwave?</em></div>
+<div class=hl id=h2>Turn it <em>off.</em><br>Unplug it.</div>
+<div class=hl id=h3><em>Don't</em> open<br>the door</div>
+<div class=hl id=h4>Plug it <em>straight<br>into the wall</em></div>
+<svg class=ill viewBox="0 0 1080 900">${ROOM}
+ <rect x="0" y="620" width="1080" height="24" fill="#8B929C"/><rect x="0" y="644" width="1080" height="256" fill="#3A3F48"/>
+ ${[0, 1, 2, 3].map(i => `<rect x="${30 + i * 270}" y="670" width="240" height="210" rx="10" fill="#444A54"/>`).join('')}
+ <g id=outlet><rect x="120" y="330" width="130" height="190" rx="18" fill="#EDE6D6"/>
+  <rect x="160" y="360" width="50" height="56" rx="10" fill="#C9C0AE"/><rect x="160" y="436" width="50" height="56" rx="10" fill="#C9C0AE"/>
+  <rect x="172" y="374" width="7" height="22" rx="3" fill="#5A5246"/><rect x="191" y="374" width="7" height="22" rx="3" fill="#5A5246"/>
+  <rect x="172" y="450" width="7" height="22" rx="3" fill="#5A5246"/><rect x="191" y="450" width="7" height="22" rx="3" fill="#5A5246"/></g>
+ <g id=cwall><path d="M 380 560 C 300 560, 290 470, 200 470" stroke="#D9DCE2" stroke-width="10" fill="none"/><rect x="168" y="452" width="40" height="36" rx="8" fill="#D9DCE2"/></g>
+ <g id=cloose><path d="M 380 560 C 320 570, 300 600, 250 606" stroke="#D9DCE2" stroke-width="10" fill="none"/><rect x="214" y="588" width="40" height="32" rx="8" fill="#D9DCE2"/><rect x="200" y="594" width="16" height="6" fill="#C9CFD8"/><rect x="200" y="606" width="16" height="6" fill="#C9CFD8"/></g>
+ <g id=strip><rect x="60" y="570" width="280" height="50" rx="14" fill="#E6E8EC"/>${[0, 1, 2, 3].map(i => `<rect x="${86 + i * 52}" y="583" width="32" height="24" rx="6" fill="#B8BDC6"/>`).join('')}<rect x="300" y="582" width="24" height="28" rx="5" fill="#E0312B"/>
+  <path d="M 380 560 C 350 560, 330 540, 300 596" stroke="#D9DCE2" stroke-width="10" fill="none"/><path d="M 70 596 C 20 590, 40 480, 185 470" stroke="#D9DCE2" stroke-width="10" fill="none"/></g>
+ <rect x="370" y="330" width="460" height="290" rx="22" fill="#E9ECF0"/>
+ <rect x="396" y="356" width="290" height="238" rx="12" fill="#1F242C"/>
+ <g id=glow><rect x="410" y="370" width="262" height="210" rx="8" fill="#FF7A2F" opacity=".25"/></g>
+ <g id=fire>${smallFlame(520, 560, .95)}${smallFlame(590, 560, .7)}</g>
+ <g id=smoke fill="#5A626E">${[[470, 420, 34], [540, 400, 40], [610, 425, 32], [500, 460, 26]].map(([x, y, r]) => `<circle cx="${x}" cy="${y}" r="${r}" opacity=".7"/>`).join('')}</g>
+ <rect x="396" y="356" width="290" height="238" rx="12" fill="none" stroke="#C9CFD8" stroke-width="6"/>
+ <rect id=handle x="670" y="380" width="14" height="190" rx="7" fill="#C9CFD8"/>
+ <rect x="706" y="360" width="100" height="70" rx="8" fill="#0B0D10"/>
+ <text id=t1 x="756" y="412" text-anchor="middle" font-family="BC" font-weight="800" font-size="46" fill="#5BFF8A">0:45</text>
+ <text id=t2 x="756" y="412" text-anchor="middle" font-family="BC" font-weight="800" font-size="46" fill="#E0312B">OFF</text>
+ ${[0, 1, 2].map(r => [0, 1, 2].map(c => `<rect x="${712 + c * 32}" y="${450 + r * 34}" width="24" height="24" rx="5" fill="#B8BDC6"/>`).join('')).join('')}
+ <rect id=stopbtn x="712" y="556" width="88" height="34" rx="8" fill="#E0312B"/>
+ <g id=hand><path d="M 1100 540 L 740 506" stroke="#C68A64" stroke-width="44" stroke-linecap="round"/><path d="M 1100 544 L 860 522" stroke="#5BA8FF" stroke-width="70" stroke-linecap="butt"/><circle cx="726" cy="504" r="34" fill="#C68A64"/></g>
+ ${CHK('c1', 900, 360)}${CHK('c2', 230, 250)}${XM('x1', 930, 270, 70)}${CHK('c3', 540, 250)}${XM('x2', 200, 750, 80)}${CHK('c4', 340, 300)}
+</svg>
+<div class=fact id=fact><b>If there's a fire in your microwave, turn it off right away and never open the door until the fire is out.</b><small>Source: U.S. Fire Administration</small></div>
+${END}`, MW_T, `
+show('h1',0,3000);show('h2',3000,6600);show('h3',6600,10000);show('h4',10000,13300);show('fact',13300,16500,300,300);
+document.getElementById('fire').animate([{transform:'scale(1)'},{transform:'scale(1.08,1.18)'},{transform:'scale(1)'}],{duration:450,iterations:20});
+document.getElementById('smoke').animate([{transform:'translateY(0)'},{transform:'translateY(-14px)'},{transform:'translateY(0)'}],{duration:1500,iterations:7});
+show('fire',0,9000,0,1200,null);show('glow',0,9000,0,1200,null);show('smoke',0,9800,0,600,null);
+show('t1',0,3700,0,150,null);show('t2',3700,16500,150,300,null);
+document.getElementById('stopbtn').animate([{opacity:1},{opacity:.4},{opacity:1}],{duration:300,delay:3500,iterations:2});
+show('c1',4000,6600,250,250,'scale(.4)');
+${fadeJs('cwall', MW_T, [[0, 1], [4700, 1], [4900, 0], [11900, 0], [12150, 1], [MW_T, 1]])}show('cloose',4900,10000,200,250,null);show('c2',5400,6600,250,250,'scale(.4)');
+show('hand',7000,9000,300,300,'translateX(160px)');show('x1',7700,9000,250,250,'scale(.4)');show('c3',9200,10000,250,250,'scale(.4)');
+show('strip',10200,11700,250,250,null);show('x2',10700,11700,250,250,'scale(.4)');
+show('c4',12300,13300,250,250,'scale(.4)');
+${endJs(16500, MW_T)}`);
+
+// ---------------- Kids' sleepwear (CPSC) ----------------
+const PJ_T = 19500;
+const KX = 520;
+const pjStripes = (x, y, w, h) => { let s = ''; for (let yy = y + 24; yy < y + h; yy += 36) s += `<rect x="${x}" y="${yy}" width="${w}" height="10" fill="#3F86D9"/>`; return s; };
+const pajamas = page(`
+<div class=hl id=h1>New PJs<br><em>for the kids?</em></div>
+<div class=hl id=h2><em>Snug-fitting</em> or<br>flame-resistant</div>
+<div class=hl id=h3><em>Not</em> a big,<br>loose T-shirt</div>
+<div class=hl id=h4>Buy <em>true<br>to size</em></div>
+<svg class=ill viewBox="0 0 1080 900">${ROOM}
+ <rect x="80" y="110" width="220" height="200" rx="10" fill="#0F1622"/><path d="M 190 110 v 200 M 80 210 h 220" stroke="#2C323C" stroke-width="10"/>
+ ${[[120, 150], [250, 160], [150, 270], [270, 260]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="5" fill="#E6EEF5"/>`).join('')}
+ <rect x="790" y="560" width="270" height="140" rx="16" fill="#5B7BA6"/><rect x="790" y="470" width="40" height="230" rx="10" fill="#33465F"/><rect x="850" y="530" width="120" height="50" rx="22" fill="#E9ECF0"/>
+ <g id=gift><rect x="100" y="560" width="200" height="140" rx="8" fill="#E0312B"/><rect x="185" y="560" width="30" height="140" fill="#F2C230"/><rect x="90" y="540" width="220" height="40" rx="8" fill="#FF4A35"/><rect x="185" y="540" width="30" height="40" fill="#F2C230"/>
+  <path d="M 200 540 c -40 -50 -80 -20 -50 0 z M 200 540 c 40 -50 80 -20 50 0 z" fill="#F2C230"/></g>
+ <g id=snug>
+  <rect x="${KX - 62}" y="520" width="56" height="170" rx="20" fill="#5BA8FF"/><rect x="${KX + 6}" y="520" width="56" height="170" rx="20" fill="#5BA8FF"/>
+  ${pjStripes(KX - 62, 520, 56, 170)}${pjStripes(KX + 6, 520, 56, 170)}
+  <rect x="${KX - 70}" y="350" width="140" height="200" rx="40" fill="#5BA8FF"/>${pjStripes(KX - 66, 356, 132, 190)}
+  <rect x="${KX - 104}" y="362" width="38" height="160" rx="16" fill="#5BA8FF"/><rect x="${KX + 66}" y="362" width="38" height="160" rx="16" fill="#5BA8FF"/>
+  <circle cx="${KX - 85}" cy="532" r="20" fill="#E0B48A"/><circle cx="${KX + 85}" cy="532" r="20" fill="#E0B48A"/>
+ </g>
+ <g id=loose>
+  <rect x="${KX - 50}" y="620" width="40" height="70" rx="14" fill="#E0B48A"/><rect x="${KX + 10}" y="620" width="40" height="70" rx="14" fill="#E0B48A"/>
+  <path d="M ${KX - 120} 350 L ${KX + 120} 350 L ${KX + 220} 470 L ${KX + 150} 520 L ${KX + 130} 500 L ${KX + 135} 650 L ${KX - 135} 650 L ${KX - 130} 500 L ${KX - 150} 520 L ${KX - 220} 470 Z" fill="#E9ECF0"/>
+  <circle cx="${KX - 160}" cy="540" r="20" fill="#E0B48A"/><circle cx="${KX + 160}" cy="540" r="20" fill="#E0B48A"/>
+ </g>
+ <rect x="${KX - 36}" y="690" width="30" height="14" rx="6" fill="#E9ECF0"/><rect x="${KX + 6}" y="690" width="30" height="14" rx="6" fill="#E9ECF0"/>
+ <circle cx="${KX}" cy="290" r="66" fill="#E0B48A"/><path d="M ${KX - 64} 280 c 6 -76 122 -76 128 0 c -30 -22 -98 -22 -128 0 z" fill="#8A5A34"/>
+ <g id=tag><path d="M ${KX + 70} 400 L ${KX + 150} 380" stroke="#C9CFD8" stroke-width="4"/><g transform="rotate(8 ${KX + 230} 400)" style="transform-box:view-box">
+  <rect x="${KX + 140}" y="340" width="190" height="120" rx="14" fill="#F2C230"/><circle cx="${KX + 158}" cy="372" r="8" fill="#1A1E25"/>
+  <text x="${KX + 245}" y="392" text-anchor="middle" font-family="BC" font-weight="800" font-size="40" fill="#1A1E25">WEAR</text><text x="${KX + 245}" y="436" text-anchor="middle" font-family="BC" font-weight="800" font-size="40" fill="#1A1E25">SNUG</text></g></g>
+ <g id=hanger><path d="M 190 300 q 0 -30 20 -30 q 20 0 20 18" stroke="#C9CFD8" stroke-width="7" fill="none"/><path d="M 80 360 L 210 300 L 340 360" stroke="#C9CFD8" stroke-width="8" fill="none"/>
+  <path d="M 70 360 L 350 360 L 400 450 L 350 480 L 340 470 L 345 650 L 75 650 L 80 470 L 70 480 L 20 450 Z" fill="#5BA8FF"/>${pjStripes(80, 370, 260, 270)}
+  <rect x="150" y="500" width="120" height="70" rx="10" fill="#F2C230"/><text x="210" y="550" text-anchor="middle" font-family="BC" font-weight="800" font-size="44" fill="#1A1E25">SIZE 12</text></g>
+ ${CHK('c1', KX - 180, 300)}${XM('x1', KX + 230, 300, 80)}${XM('x2', 210, 760, 75)}${CHK('c2', KX + 235, 520)}
+ <g id=t6><rect x="${KX + 160}" y="330" width="150" height="70" rx="10" fill="#F2C230"/><text x="${KX + 235}" y="380" text-anchor="middle" font-family="BC" font-weight="800" font-size="44" fill="#1A1E25">SIZE 6</text></g>
+</svg>
+<div class=fact id=fact><b>Kids' sleepwear burns often happen right before bed or just after waking up, when kids in PJs play with matches, lighters, candles or the stove.</b><small>Source: U.S. Consumer Product Safety Commission</small></div>
+${END}`, PJ_T, `
+show('h1',0,3000);show('h2',3000,6600);show('h3',6600,10000);show('h4',10000,13300);show('fact',13300,16500,300,300);
+show('gift',0,3200,0,300,null);document.getElementById('gift').animate([{transform:'rotate(0deg)'},{transform:'rotate(-4deg)'},{transform:'rotate(4deg)'},{transform:'rotate(0deg)'}],{duration:700,iterations:4});
+${fadeJs('snug', PJ_T, [[0, 1], [6350, 1], [6600, 0], [10000, 0], [10250, 1], [PJ_T, 1]])}
+show('tag',3500,6600,300,250,'translateY(-30px)');show('c1',4300,6600,250,250,'scale(.4)');
+show('loose',6600,10000,250,250,null);show('x1',7600,10000,250,250,'scale(.4)');
+show('hanger',10100,16500,300,300,'translateX(-60px)');show('x2',10900,16500,250,300,'scale(.4)');
+show('t6',11600,16500,300,300,'translateY(-30px)');show('c2',12300,16500,250,300,'scale(.4)');
+${endJs(16500, PJ_T)}`);
+
 const EXPLAINERS = {
   heaters: { html: heater, secs: HEATER_T / 1000, sounds: [3.2, 4.6, 5.2, 7.0, 7.5, 9.8, 10.4, 12.6, 15.8, 18.8],
     caption: `Space heater season. 🔥\n\nGive it 3 feet on every side, plug it straight into the wall (never a power strip or extension cord), and turn it off when you leave the room or go to bed.\n\nPortable heaters cause just 3% of home heating fires, but 41% of the deadly ones (U.S. Fire Administration).\n\nShare this with your community. Departments, feel free to repost to your story.\n\n#firesafety #spaceheater #winterfiresafety #fireprevention #firedepartment #stationhq` },
@@ -1497,6 +1645,12 @@ const EXPLAINERS = {
     caption: `Furnace, stove and water heater all working hard this week? Know what to do if you smell gas. 💨\n\nDon't turn lights on or off and don't use your phone inside. Get everyone out of the house, then call your gas company from outside.\n\nIf you smell gas or hear gas leaking, leave your home immediately and contact local gas authorities from outside the home (U.S. Consumer Product Safety Commission).\n\nShare this with your community. Departments, feel free to repost to your story.\n\n#gasleak #naturalgas #wintersafety #homesafety #firedepartment #stationhq` },
   fireworks: { html: fireworks, secs: FW_T / 1000, sounds: [0.4, 0.8, 1.2, 3.0, 3.6, 5.9, 6.6, 8.5, 9.0, 10.0, 10.8, 12.8, 13.3, 16.5],
     caption: `Ringing in the new year with fireworks? 🎆\n\nKeep kids away from all fireworks, sparklers included. Light one at a time and move back quickly. If one doesn't go off, don't relight it. Wait at least 20 minutes, then soak it in water. Safest bet? Go watch a public display.\n\nIn 2025, fireworks were linked to at least 15 deaths and an estimated 13,000 ER-treated injuries (U.S. Consumer Product Safety Commission).\n\nShare this with your community. Departments, feel free to repost to your story.\n\n#fireworks #newyearseve #fireworksafety #firesafety #firedepartment #stationhq` },
+  clothingfire: { html: clothingfire, secs: CF_T / 1000, sounds: [3.0, 3.5, 5.0, 6.6, 7.6, 9.3, 10.0, 10.2, 11.0, 11.8, 13.3, 16.5],
+    caption: `Cold mornings mean robes, big sweaters and loose sleeves around the stove and the space heater. 🔥\n\nKeep sleeves and anything dangling away from the cooktop, and keep loose pants and robes away from space heaters. If your clothes catch fire: stop (don't run), drop and roll. Cover your face and roll until the fire is out, then run cool water on the burn.\n\nAdults over 65 are about 16% of the population but account for 77% of clothing fire deaths (U.S. Consumer Product Safety Commission).\n\nShare this with your community. Departments, feel free to repost to your story.\n\n#stopdroproll #kitchensafety #winterfiresafety #firesafety #firedepartment #stationhq` },
+  microwave: { html: microwave, secs: MW_T / 1000, sounds: [3.0, 3.7, 4.0, 4.9, 5.4, 6.6, 7.7, 9.2, 10.0, 10.7, 12.3, 13.3, 16.5],
+    caption: `Reheating leftovers all week? Know what to do if the microwave catches fire. 🍿\n\nTurn it off right away and unplug it. Keep the door closed until the fire is out. And plug the microwave directly into a wall outlet (U.S. Fire Administration).\n\nIf there's a fire in your microwave, turn it off immediately and never open the door until the fire is out (U.S. Fire Administration).\n\nShare this with your community. Departments, feel free to repost to your story.\n\n#microwave #kitchensafety #cookingsafety #firesafety #firedepartment #stationhq` },
+  pajamas: { html: pajamas, secs: PJ_T / 1000, sounds: [3.0, 3.5, 4.3, 6.6, 7.6, 10.0, 10.9, 11.6, 12.3, 13.3, 16.5],
+    caption: `New pajamas for the kids this year? Check the tag. 👕\n\nKids' sleepwear should be either flame-resistant or snug-fitting. Loose cotton T-shirts and other loose clothes shouldn't be used as sleepwear. Snug-fitting PJs have a yellow hangtag, and they have to fit snug to be safe, so buy true to size.\n\nSleepwear burns often happen right before bed or just after waking up, when kids in PJs play with matches, lighters, candles or the stove (U.S. Consumer Product Safety Commission).\n\nShare this with your community. Departments, feel free to repost to your story.\n\n#sleepwear #kidsfiresafety #childsafety #burnprevention #firedepartment #stationhq` },
 };
 
 function soundTrack(file, secs, times) {
