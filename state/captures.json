@@ -2722,10 +2722,10 @@
       "source_seconds": 16,
       "start": 0,
       "asset": "firetrainingandconsultants_DhYufgtiyJX.mp4",
-      "posted": false
+      "posted": true
     }
   },
-  "last_day": "2026-12-30",
+  "last_day": "2027-01-01",
   "today_count": 1,
   "hold_until": {
     "garden_state_size_up": "2026-11-13"
